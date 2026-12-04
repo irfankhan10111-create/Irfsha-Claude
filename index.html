@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRFSHA Outsourcing</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident, warm, premium service business
+   IDEA a remote team that keeps your clock: same hours, your U.S. time zone
+   PICTURE one live WebGL particle field that morphs per section: globe with task arcs, blocks, helix, wave, tiers, ring
+   COLOUR deep prussian night stage, white paper bands sliding over it, ice-blue points, coral accent
+   TYPE Sora display + Inter text
+   LAYOUT stage bands transparent over a fixed 3D canvas, opaque paper bands scroll over it; stacks below 600px */
+:root{color-scheme:light dark;--deep:#061a33;--prus:#123d73;--ice:#cfe6ff;--coral:#e63946;--paper:light-dark(#ffffff,#0a1322);--ink:light-dark(#0c1726,#e8eef6);--mut:light-dark(#4a5a70,#9fb0c6);--line:light-dark(#dfe6ee,#1e2c41);--tint:light-dark(#eef4fb,#101e33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}h2{font-size:clamp(28px,3.6vw,44px);font-weight:600}h3{font-size:19px;font-weight:600;line-height:1.25}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.stage{color:#fff;position:relative}.paper{background:var(--paper);position:relative;z-index:1}.tinted{background:var(--tint)}
+.lede{font-size:17px;color:var(--mut);max-width:62ch}.stage .lede{color:#c9d8ec}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,background .2s;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.b1{background:var(--coral);color:#fff}.b2{border-color:rgba(255,255,255,.45);color:#fff}.b3{border-color:var(--line);color:var(--ink)}
+.note{font-size:13px;color:var(--mut)}.stage .note{color:#9fb6d3}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:radial-gradient(1200px 800px at 75% 35%,#0d3f70 0%,#082848 45%,#061a33 100%)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:20px;letter-spacing:.01em}
+.logo{display:inline-grid;gap:3px;text-decoration:none}.logo img{display:block;height:56px;width:auto}.tagl{display:block;font:600 11px/1 Montserrat,Inter,sans-serif;color:#c8d6ea;text-align:justify;text-align-last:justify;white-space:nowrap;letter-spacing:.02em}footer .logo img{height:80px}footer .tagl{font-size:15.5px}@media(max-width:480px){.logo img{height:48px}.tagl{font-size:9.5px}}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;color:#d6e3f3}
+.links a:hover,.links a[aria-current=page]{color:#fff;background:rgba(255,255,255,.08)}
+.links a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--coral)}
+.menu{display:none;margin-left:auto;background:none;border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font:600 15px Inter,sans-serif}
+@media(max-width:1060px){.nav .cta{display:none}}
+@media(max-width:860px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#061a33;padding:8px max(5vw,16px) 18px;border-bottom:1px solid rgba(255,255,255,.1)}.links.open{display:flex}.links a{padding:14px 12px}}
+</style>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#home" aria-label="IRFSHA Outsourcing home"><img src="logo-white-mark.png" alt="IRFSHA Outsourcing" width="887" height="340"><span class="tagl">YOUR VIRTUAL PARTNER</span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#services">Services</a><a href="#industries">Industries</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn b1 cta" href="#contact">Book a free call</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="page" data-route="home">
+<style>
+.hero{min-height:100svh;display:grid;align-content:end;padding-top:120px}
+.hero .wrap{width:100%}
+.hero-copy{max-width:600px;display:grid;gap:22px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.promises{margin-top:clamp(40px,7vh,80px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
+.promises div{padding:18px 18px 4px 0}.promises b{display:block;font:600 22px Sora,sans-serif;color:#fff}.promises span{color:#b9cbe3;font-size:15px}
+@media(max-width:760px){.hero{padding-top:44vh}.promises{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stage band hero" data-shape="globe" data-x="1.75" data-my="1.25">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Your Business Hours. Our Working Hours.</h1>
+      <p class="lede">Your dedicated virtual assistant team, aligned with your U.S. time zone and ready to support your business when you need us.</p>
+      <div class="row"><a class="btn b1" href="#contact">Book a free call</a><a class="btn b2" href="#services">See services</a></div>
+    </div>
+    <div class="promises">
+      <div><b>48 hours</b><span>to meet your shortlist</span></div>
+      <div><b>ET · CT · MT · PT</b><span>aligned to your time zone</span></div>
+      <div><b>Month to month</b><span>no long-term contract</span></div>
+      <div><b>Free swap</b><span>if the fit isn't right</span></div>
+    </div>
+    <p class="note" style="margin-top:10px">Sample policies shown. Confirm before launch.</p>
+  </div>
+</section>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:44px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 22px;display:grid;gap:10px;align-content:start;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;text-decoration:none}
+.card:hover{box-shadow:0 18px 40px -22px rgba(11,79,138,.55)}
+.card p{color:var(--mut);font-size:15px}
+.art{background:var(--tint);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.art svg{width:82%;height:auto}.art.photo{display:block;background:var(--line)}.art.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}.card:hover .art.photo img{transform:scale(1.05)}
+.ic .f0{fill:#083a66}.ic .f1{fill:#0b4f8a}.ic .f2{fill:#7fb2e5}.ic .f3{fill:#fff}.ic .ac{fill:#e63946}.ic .sh{fill:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ic .st{fill:none;stroke:#0b4f8a;stroke-width:6;stroke-linecap:round}.ic .sa{fill:none;stroke:#e63946;stroke-width:4;stroke-linecap:round}.ic .sw{fill:none;stroke:#7fb2e5;stroke-width:3;stroke-linecap:round}
+</style>
+<section class="paper band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Hand off the work that keeps you from growing</h2>
+      <p class="lede">Pick one service or combine several. Your assistant learns your tools and your way of working, then runs the tasks every day.</p>
+    </div>
+    <div class="grid4" id="homeServices"></div>
+    <div class="row" style="margin-top:32px"><a class="btn b3" href="#services">All services and tasks</a></div>
+  </div>
+</section>
+
+<style>
+.spec{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:900px){.spec{grid-template-columns:minmax(0,1fr)}}
+.big{display:flex;align-items:baseline;gap:14px;margin:26px 0 8px}.big b{font:700 clamp(56px,7vw,84px)/1 Sora,sans-serif;color:var(--coral);letter-spacing:-.03em}.big span{font-weight:600;max-width:14ch;line-height:1.3}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:22px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:15px}
+@media(max-width:520px){.ticks{grid-template-columns:minmax(0,1fr)}}
+.ticks li{padding-left:24px;position:relative}.ticks li::before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:7px;border-left:2.5px solid var(--coral);border-bottom:2.5px solid var(--coral);transform:rotate(-45deg)}
+.chips.sm span{padding:7px 13px;font-size:14px;background:var(--tint)}
+.guard{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:18px}
+.guard svg{flex:none;margin-top:2px}
+</style>
+<section class="paper band tinted" id="pc">
+  <div class="wrap spec">
+    <div>
+      <h2>Insurance specialists: P&amp;C personal lines support</h2>
+      <p class="lede" style="margin-top:18px">We've supported the personal lines back office of insurance agencies for over 8 years. Our assistants already know the raters, the carrier portals and your agency management system, so they're productive from week one.</p>
+      <div class="big"><b>8+</b><span>years supporting P&amp;C agencies</span></div>
+      <div class="row" style="margin-top:20px"><a class="btn b1" href="#contact">Talk to an insurance specialist</a><a class="btn b3" href="#services">See all tasks</a></div>
+    </div>
+    <div class="panel" id="pcPanel"></div>
+  </div>
+</section>
+
+<style>
+.relay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.relay .fig{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.relay .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:grid;gap:12px;margin-top:26px}
+.legend div{display:flex;gap:12px;align-items:baseline}.tz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}.tz div{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;background:rgba(255,255,255,.04)}.tz b{display:block;font:600 20px Sora,sans-serif;white-space:nowrap}.tz small{display:block;color:#b9cbe3;font-size:13px}.tz em{font-style:normal;font-size:13px;font-weight:600}.tz .on{color:#7ee2a8}.tz .off{color:#9fb6d3}@media(max-width:520px){.tz{grid-template-columns:repeat(2,minmax(0,1fr))}}.legend i{flex:none;width:14px;height:14px;border-radius:4px;transform:translateY(2px)}
+@media(max-width:760px){.relay{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="stage band" data-shape="blocks" data-x="0" data-my="0">
+  <div class="wrap relay">
+    <div>
+      <h2>Working when you work</h2>
+      <p class="lede" style="margin-top:18px">Your assistant keeps your business hours in your time zone. Questions get answered in minutes, meetings happen live, and tasks move while you are at your desk, not hours later.</p>
+      <div class="legend">
+        <div><i style="background:#cfe6ff"></i><span>Your business hours, sample 9 am to 5 pm</span></div>
+        <div><i style="background:#e63946"></i><span>Your IRFSHA assistant online, the same hours</span></div>
+        <div><i style="background:#fff;border-radius:50%"></i><span>Your clock right now</span></div>
+      </div>
+      <div class="tz" id="tz"></div></div>
+    </div>
+    <div class="fig"><svg id="dial" viewBox="0 0 320 320" role="img" aria-label="24-hour dial showing your business hours and your IRFSHA assistant online during the same hours"></svg></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;perspective:1000px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start;will-change:transform}
+.step .art{aspect-ratio:16/10}
+.step p{color:var(--mut)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="paper band tinted">
+  <div class="wrap">
+    <div class="head"><h2>Start delegating in about a week</h2><p class="lede">One call to understand the work, a shortlist of people chosen for it, and a trial week with a success manager watching quality.</p></div>
+    <div class="steps" id="homeSteps"></div>
+  </div>
+</section>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font:600 15px Sora,sans-serif}
+.cmp td:first-child{font-weight:600}
+.cmp .us{background:color-mix(in srgb,var(--coral) 8%,transparent)}
+.cmp thead .us{color:var(--coral)}
+@media(max-width:600px){.cmp{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}.stack td:first-child{display:block;font-size:16px}.stack td:first-child::before{content:none}.cmp .us{background:none;color:var(--ink)}}
+</style>
+<section class="paper band">
+  <div class="wrap">
+    <div class="head"><h2>Why teams choose a managed assistant over a solo hire</h2><p class="lede">You get one dedicated person plus the team behind them: training, backup cover and quality checks are part of the plan.</p></div>
+    <div class="scroll">
+    <table class="cmp stack">
+      <thead><tr><th>What matters</th><th>Local in-house hire</th><th>Solo freelancer</th><th class="us">IRFSHA</th></tr></thead>
+      <tbody>
+        <tr><td>Time to start</td><td>4 to 8 weeks of hiring</td><td>Days, if you find the right one</td><td class="us">Shortlist in 48 hours</td></tr>
+        <tr><td>Cost</td><td>Salary, tax, benefits, equipment</td><td>Hourly, varies widely</td><td class="us">One monthly plan</td></tr>
+        <tr><td>Working hours</td><td>Your office hours</td><td>Often a different time zone</td><td class="us">Your U.S. business hours</td></tr>
+        <tr><td>Sick days and leave</td><td>Work waits</td><td>Work waits</td><td class="us">Trained backup steps in</td></tr>
+        <tr><td>Quality checks</td><td>You manage it</td><td>You manage it</td><td class="us">Success manager reviews</td></tr>
+        <tr><td>Commitment</td><td>Employment contract</td><td>Per project</td><td class="us">Month to month</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.close{min-height:80svh;display:grid;align-content:center}
+.close .wrap{display:grid;gap:22px;max-width:760px;margin:0}
+@media(min-width:900px){.close .wrap{margin-left:max(0px,calc((100% - 1240px)/2))}}
+</style>
+<section class="stage band close" data-shape="ring" data-x="1.9" data-my="0">
+  <div class="wrap">
+    <h2>Get hours back in your week</h2>
+    <p class="lede">Tell us the tasks that pile up. In a 30-minute call we'll map what to hand off first and what it would cost.</p>
+    <div class="row"><a class="btn b1" href="#contact">Book a free call</a><a class="btn b2" href="#pricing">View pricing</a></div>
+  </div>
+</section>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<style>
+.phero{min-height:74svh;display:grid;align-content:end;padding-top:140px}
+.phero .wrap{width:100%;display:grid;gap:20px}
+.phero .lede{max-width:56ch}
+@media(max-width:760px){.phero{padding-top:40vh;min-height:88svh}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.svc{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px}
+.svc .art{aspect-ratio:1}
+.svc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.svc li{padding-left:20px;position:relative}.svc li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--coral)}
+.svc p{color:var(--mut);margin-top:6px}
+@media(max-width:480px){.svc{grid-template-columns:minmax(0,1fr)}.svc .art{aspect-ratio:16/9}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:500;font-size:15px}
+</style>
+<div class="page" data-route="services" hidden>
+<section class="stage band phero" data-shape="blocks" data-x="1.9" data-my="1.1">
+  <div class="wrap">
+    <h1>Services</h1>
+    <p class="lede">Eight teams, one point of contact. Start with a single assistant and add skills as you grow, without new hiring rounds.</p>
+    <div class="row"><a class="btn b1" href="#contact">Plan my first hand-off</a></div>
+  </div>
+</section>
+<section class="paper band">
+  <div class="wrap">
+    <style>.feat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;border:2px solid var(--coral);border-radius:24px;padding:clamp(18px,3vw,28px);margin-bottom:22px;background:var(--paper)}.feat .art{aspect-ratio:1}.feat .tag{margin-bottom:10px;display:inline-block}@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat .art{aspect-ratio:16/9}}</style>
+    <article class="feat" id="pcFeat"></article>
+    <div class="grid2" id="svcList"></div>
+  </div>
+</section>
+<section class="paper band tinted">
+  <div class="wrap">
+    <div class="head"><h2>Already fluent in your tools</h2><p class="lede">Assistants are trained on the software small and mid-size teams use every day, so there's no learning curve on your time.</p></div>
+    <div class="chips" id="tools"></div>
+  </div>
+</section>
+<section class="stage band close" data-shape="knot" data-x="1.9" data-my="0">
+  <div class="wrap"><h2>Not sure what to hand off first?</h2><p class="lede">Send us a week of your task list. We'll mark what an assistant can take over and estimate the hours.</p><div class="row"><a class="btn b1" href="#contact">Send my task list</a></div></div>
+</section>
+</div>
+
+<!-- ============ INDUSTRIES ============ -->
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.ind ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--mut)}
+.ind li{padding-left:18px;position:relative}.ind li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--prus)}
+</style>
+<div class="page" data-route="industries" hidden>
+<section class="stage band phero" data-shape="wave" data-x="1.6" data-my="1.1">
+  <div class="wrap">
+    <h1>Industries we support</h1>
+    <p class="lede">Assistants are matched by sector, so they already know the vocabulary, the software and the compliance rules of your field.</p>
+  </div>
+</section>
+<section class="paper band"><div class="wrap"><div class="grid3" id="indList"></div></div></section>
+<section class="stage band close" data-shape="globe" data-x="1.9" data-my="0">
+  <div class="wrap"><h2>Your industry isn't listed?</h2><p class="lede">Most admin, support and finance work carries across fields. Tell us yours and we'll show you how a match would look.</p><div class="row"><a class="btn b1" href="#contact">Ask about my industry</a></div></div>
+</section>
+</div>
+
+<!-- ============ HOW IT WORKS ============ -->
+<style>
+.tl{display:grid;gap:22px;perspective:1000px}
+.tl .step{grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:center;gap:28px}
+@media(max-width:700px){.tl .step{grid-template-columns:minmax(0,1fr)}}
+.funnel{display:grid;gap:10px}
+.funnel div{display:grid;grid-template-columns:minmax(0,1fr);}
+.funnel span{display:block;padding:14px 18px;border-radius:12px;color:#fff;font-weight:600;background:linear-gradient(90deg,#0b4f8a,#1f6fb8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.funnel div:last-child span{background:var(--coral)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font:600 18px Sora,sans-serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--coral);font-size:24px;line-height:1}details[open] summary::after{content:"−"}
+details p{color:var(--mut);padding-bottom:14px;max-width:70ch}
+</style>
+<div class="page" data-route="how-it-works" hidden>
+<section class="stage band phero" data-shape="helix" data-x="1.9" data-my="1.1">
+  <div class="wrap">
+    <h1>How it works</h1>
+    <p class="lede">From first call to a fully trained assistant in about a week, with someone checking the quality of every hand-off after that.</p>
+  </div>
+</section>
+<section class="paper band"><div class="wrap"><div class="tl" id="howSteps"></div></div></section>
+<section class="paper band tinted">
+  <div class="wrap relay">
+    <div><h2>How we choose the people you work with</h2><p class="lede" style="margin-top:18px">Every applicant passes four gates before joining a client team. Most don't make it, which is the point: you only meet people who already do this work well.</p></div>
+    <div><div class="funnel" id="funnel"></div><p class="note" style="margin-top:10px">Illustration of the selection stages.</p></div>
+  </div>
+</section>
+<section class="paper band">
+  <div class="wrap"><div class="head"><h2>Questions people ask first</h2></div><div id="faq1"></div></div>
+</section>
+</div>
+
+<!-- ============ PRICING ============ -->
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:14px;align-content:start;background:var(--paper)}
+.plan.hot{border:2px solid var(--coral);box-shadow:0 24px 50px -30px rgba(230,57,70,.6)}
+.price{font:700 40px Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}.price small{font:500 15px Inter,sans-serif;color:var(--mut)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.plan li{padding-left:24px;position:relative}.plan li::before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:7px;border-left:2.5px solid var(--coral);border-bottom:2.5px solid var(--coral);transform:rotate(-45deg)}
+.tag{justify-self:start;background:var(--coral);color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:8px;margin-bottom:18px}
+.field label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.field output{color:var(--coral);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--coral);height:44px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.bars{display:grid;gap:16px}
+.bar{display:grid;gap:6px}.bar header{all:unset;display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px}
+.bar b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:22px;border-radius:8px;background:var(--tint);overflow:hidden}.track i{display:block;height:100%;border-radius:8px;transition:width .4s}
+.save{font:700 clamp(30px,4vw,44px) Sora,sans-serif;color:var(--coral);letter-spacing:-.02em}
+</style>
+<div class="page" data-route="pricing" hidden>
+<section class="stage band phero" data-shape="tiers" data-x="1.9" data-my="1.1">
+  <div class="wrap">
+    <h1>Simple monthly plans</h1>
+    <p class="lede">One price covers your assistant, backup cover, training and a success manager. Change or cancel with 30 days' notice.</p>
+  </div>
+</section>
+<section class="paper band">
+  <div class="wrap">
+    <div class="plans" id="plans"></div>
+    <p class="note" style="margin-top:14px">Sample prices. Replace with your own rates before launch.</p>
+  </div>
+</section>
+<section class="paper band tinted">
+  <div class="wrap">
+    <div class="head"><h2>See what you'd save</h2><p class="lede">Compare an IRFSHA assistant with the full hourly cost of a local hire, including tax and benefits.</p></div>
+    <div class="calc">
+      <div>
+        <div class="field"><label for="hrs">Hours per week <output id="hrsOut">20</output></label><input type="range" id="hrs" min="5" max="40" step="5" value="20"></div>
+        <div class="field"><label for="local">Local cost per hour, all-in (USD)</label><input type="number" id="local" min="10" max="200" value="38" inputmode="decimal"></div>
+        <div class="field"><label for="planSel">IRFSHA plan rate</label><select id="planSel"><option value="13">Part-time, $13 per hour</option><option value="12" selected>Full-time, $12 per hour</option><option value="11">Team, about $11 per hour</option></select></div>
+      </div>
+      <div>
+        <div class="bars" id="calcBars"></div>
+        <p style="margin-top:22px;color:var(--mut)">Estimated monthly saving</p>
+        <div class="save" id="saveOut">$0</div>
+        <p class="note">Based on 4.33 weeks a month. Sample rates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="paper band"><div class="wrap"><div class="head"><h2>Pricing questions</h2></div><div id="faq2"></div></div></section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="page" data-route="about" hidden>
+<section class="stage band phero" data-shape="ring" data-x="1.8" data-my="1.1">
+  <div class="wrap">
+    <h1>About IRFSHA</h1>
+    <p class="lede">We build remote teams that feel in-house: people who learn your business, own their tasks and work alongside you in your time zone.</p>
+  </div>
+</section>
+<section class="paper band">
+  <div class="wrap relay">
+    <div>
+      <h2>Why we started</h2>
+      <p class="lede" style="margin-top:18px">Founders and small teams spend a large share of their week on work that someone else could do well: inboxes, invoices, follow-ups, reports. Hiring locally for that is slow and costly, and freelance marketplaces leave you managing strangers.</p>
+      <p class="lede" style="margin-top:14px">IRFSHA sits in between. We hire, train and manage skilled professionals, match each one to a client, and stay accountable for the result.</p>
+      <p class="note" style="margin-top:14px">Sample story. Replace with your founding details.</p>
+    </div>
+    <div class="art" style="aspect-ratio:1;max-width:460px;width:100%;justify-self:center"><svg class="ic" id="aboutArt" viewBox="0 0 120 120" aria-hidden="true"></svg></div>
+  </div>
+</section>
+<section class="paper band tinted">
+  <div class="wrap"><div class="head"><h2>What we hold ourselves to</h2></div><div class="grid4" id="values"></div></div>
+</section>
+<section class="stage band close" data-shape="globe" data-x="1.9" data-my="0">
+  <div class="wrap"><h2>Want to join the team?</h2><p class="lede">We're always meeting skilled assistants, bookkeepers and support specialists. Send your CV and the work you do best.</p><div class="row"><a class="btn b1" href="#contact">Get in touch</a></div></div>
+</section>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.contact{min-height:100svh;padding-top:120px;display:grid;align-content:center}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:start}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;gap:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.form .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.form .two{grid-template-columns:minmax(0,1fr)}}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.status{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--coral) 12%,transparent);font-size:15px}
+.dl{display:grid;gap:16px;margin-top:28px}.dl b{display:block;color:#9fb6d3;font-weight:500;font-size:14px}.dl span{font-size:18px;font-weight:600}
+</style>
+<div class="page" data-route="contact" hidden>
+<section class="stage band contact" data-shape="globe" data-x="-2.1" data-my="1.6">
+  <div class="wrap cgrid">
+    <div>
+      <h1>Let's map your first hand-off</h1>
+      <p class="lede" style="margin-top:18px">Tell us a little about your work. We'll come back with the tasks to start with, a suggested plan and a time for a free 30-minute call.</p>
+      <div class="dl">
+        <div><b>Email</b><span>hello@irfsha.com</span></div>
+        <div><b>Phone</b><span>+1 (555) 014-2290</span></div>
+        <div><b>Hours</b><span>Monday to Friday, U.S. business hours</span></div>
+      </div>
+      <p class="note" style="margin-top:14px">Sample contact details. Replace before launch.</p>
+    </div>
+    <form class="form" id="cform" novalidate>
+      <div class="two">
+        <label for="fName">Your name<input id="fName" name="name" autocomplete="name" required></label>
+        <label for="fEmail">Work email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="two">
+        <label for="fCo">Company<input id="fCo" name="company" autocomplete="organization"></label>
+        <label for="fHrs">Hours per week<select id="fHrs" name="hours"><option>Under 20</option><option selected>20 to 40</option><option>40 or more</option><option>Not sure yet</option></select></label>
+      </div>
+      <label for="fNeed">What do you need help with?<select id="fNeed" name="need"></select></label>
+      <label for="fMsg">Tasks you'd hand off first<textarea id="fMsg" name="message" rows="4" placeholder="For example: inbox triage, weekly invoicing, after-hours customer chat"></textarea></label>
+      <button class="btn b1" type="submit" style="justify-self:start">Send request</button>
+      <div class="status" id="fStatus" role="status" hidden></div>
+    </form>
+  </div>
+</section>
+</div>
+</main>
+
+<style>
+footer{background:#04122a;color:#c9d8ec;position:relative;z-index:1}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:800px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer h3{color:#fff;font-size:16px;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul a{text-decoration:none;display:inline-block;padding:6px 0}footer ul a:hover{color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#8ea5c2}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#home"><img src="logo-white-mark.png" alt="IRFSHA Outsourcing" width="887" height="340"><span class="tagl">YOUR VIRTUAL PARTNER</span></a><p style="margin-top:14px;max-width:34ch">Managed virtual assistants, support and back-office teams for growing businesses.</p></div>
+      <div><h3>Services</h3><ul><li><a href="#services">P&amp;C insurance support</a></li><li><a href="#services">Admin and operations</a></li><li><a href="#services">Customer support</a></li><li><a href="#services">Bookkeeping</a></li><li><a href="#services">Digital marketing</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#industries">Industries</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="#contact">Book a free call</a></li><li><span>hello@irfsha.com</span></li><li><span>+1 (555) 014-2290</span></li></ul></div>
+    </div>
+    <div class="fbot"><span>© <span id="yr"></span> IRFSHA Outsourcing</span><span>Privacy · Terms · Refund policy</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ---------- icon kit ---------- */
+const B=(x,y,s,h,t='f2')=>`<path class="${t}" d="M${x-s} ${y}L${x} ${y-s/2}L${x+s} ${y}L${x} ${y+s/2}Z"/><path class="f1" d="M${x-s} ${y}L${x} ${y+s/2}L${x} ${y+s/2+h}L${x-s} ${y+h}Z"/><path class="f0" d="M${x} ${y+s/2}L${x+s} ${y}L${x+s} ${y+h}L${x} ${y+s/2+h}Z"/>`;
+const gear=(cx,cy,r,n,c)=>{let d='';for(let i=0;i<n;i++)d+=`<rect class="${c}" x="${cx-r*.2}" y="${cy-r*1.32}" width="${r*.4}" height="${r*.6}" rx="2" transform="rotate(${i*360/n} ${cx} ${cy})"/>`;return d+`<circle class="${c}" cx="${cx}" cy="${cy}" r="${r}"/><circle class="f3" cx="${cx}" cy="${cy}" r="${r*.4}"/>`};
+const sh=`<ellipse class="sh" cx="60" cy="82" rx="40" ry="5"/>`;
+const I={
+admin:sh+B(60,58,38,12)+`<path class="f3" d="M36 50L64 37V12L36 25Z"/><path class="ac" d="M50 55L78 42V20L50 33Z"/><path class="sw" d="M41 32L59 24M41 38L59 30" style="stroke:#0b4f8a"/>`,
+exec:sh+B(60,62,34,10)+`<rect class="f0" x="40" y="16" width="44" height="44" rx="6"/><rect class="f3" x="36" y="12" width="44" height="44" rx="6"/><rect class="f1" x="36" y="12" width="44" height="12" rx="6"/><rect class="f1" x="36" y="18" width="44" height="6"/>`+[0,1,2].map(r=>[0,1,2].map(c=>`<rect class="${r==1&&c==2?'ac':'f2'}" x="${41+c*12.5}" y="${29+r*8.5}" width="9" height="6" rx="1.5"/>`).join('')).join(''),
+support:sh+B(60,64,32,8)+`<path class="st" d="M38 46a22 22 0 0 1 44 0"/><rect class="f1" x="31" y="40" width="13" height="22" rx="6"/><rect class="f1" x="76" y="40" width="13" height="22" rx="6"/><rect class="f2" x="34" y="44" width="6" height="14" rx="3"/><path class="sa" d="M82 60q-2 12-16 12"/><circle class="ac" cx="62" cy="72" r="4.5"/>`,
+books:sh+B(60,64,38,8)+`<rect class="f0" x="33" y="18" width="58" height="44" rx="6"/><rect class="f3" x="30" y="14" width="58" height="44" rx="6"/>`+[14,22,18,30].map((h,i)=>`<rect class="${i==3?'ac':'f2'}" x="${38+i*11}" y="${52-h}" width="7" height="${h}" rx="1.5"/>`).join('')+`<path class="sw" d="M37 36L49 30L60 33L78 20" style="stroke:#0b4f8a"/>`,
+mkt:sh+B(60,66,30,8)+`<path class="f0" d="M40 44L76 26V66L40 52Z"/><path class="f3" d="M38 42L74 24V62L38 50Z"/><rect class="f1" x="27" y="38" width="13" height="16" rx="4"/><rect class="ac" x="72" y="22" width="7" height="42" rx="3"/><path class="sa" d="M86 34q6 9 0 18M93 28q10 15 0 30"/><path class="f1" d="M34 52h9l3 14h-8z"/>`,
+research:sh+B(52,64,30,8)+[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<circle class="${(r+c)%3?'f2':'f1'}" cx="${30+c*11}" cy="${22+r*10}" r="3"/>`).join('')).join('')+`<circle class="f3" cx="70" cy="42" r="16"/><circle class="st" cx="70" cy="42" r="16" style="stroke-width:5"/><path class="st" d="M82 54L95 67" style="stroke-width:8"/><rect class="ac" x="63" y="36" width="5" height="12" rx="1"/><rect class="f2" x="70" y="40" width="5" height="8" rx="1"/>`,
+it:sh+B(60,68,30,7)+`<rect class="f0" x="27" y="15" width="70" height="46" rx="6"/><rect class="f1" x="24" y="12" width="70" height="46" rx="6"/><rect class="f3" x="29" y="17" width="60" height="36" rx="3"/><path class="sa" d="M45 29l-7 6 7 6M73 29l7 6-7 6" style="stroke:#0b4f8a"/><path class="sa" d="M63 26l-8 18"/><rect class="f1" x="54" y="58" width="10" height="8"/>`,
+auto:sh+B(60,66,34,8)+gear(46,40,13,8,'f1')+gear(74,32,9,7,'f2')+`<path class="ac" d="M78 50l-6 12h6l-3 10 10-14h-6l4-8z"/>`,
+house:sh+B(60,64,36,8)+`<path class="f0" d="M36 40L62 20L88 40V64H36Z"/><path class="f3" d="M32 40L58 20L84 40V62H32Z"/><path class="f1" d="M26 42L58 16L90 42L86 46L58 24L30 46Z"/><rect class="ac" x="52" y="44" width="12" height="18" rx="2"/><rect class="f2" x="38" y="44" width="9" height="8" rx="1.5"/><rect class="f2" x="69" y="44" width="9" height="8" rx="1.5"/>`,
+health:sh+B(60,66,30,8)+`<path class="f0" d="M62 14L88 22V44C88 58 76 66 62 72C48 66 36 58 36 44V22Z"/><path class="f3" d="M58 12L84 20V42C84 56 72 64 58 70C44 64 32 56 32 42V20Z"/><path class="ac" d="M52 28h12v10h10v12H64v10H52V50H42V38h10z"/>`,
+shop:sh+B(60,68,30,7)+`<path class="st" d="M48 30v-6a12 12 0 0 1 24 0v6" style="stroke-width:5"/><path class="f0" d="M38 30H86L90 70H34Z"/><path class="f3" d="M34 28H82L86 68H30Z"/><path class="f1" d="M30 60H86L86 68H30Z"/><circle class="ac" cx="58" cy="44" r="8"/>`,
+legal:sh+B(60,68,26,7)+`<rect class="f1" x="57" y="14" width="6" height="50"/><rect class="f1" x="28" y="22" width="64" height="5" rx="2.5"/><path class="sw" d="M34 26L26 46M34 26L42 46M86 26L78 46M86 26L94 46" style="stroke:#0b4f8a;stroke-width:2"/><path class="f3" d="M22 46h24a12 7 0 0 1-24 0z"/><path class="ac" d="M74 46h24a12 7 0 0 1-24 0z"/><circle class="ac" cx="60" cy="14" r="5"/>`,
+insure:sh+B(60,68,26,7)+`<path class="f3" d="M24 44a36 30 0 0 1 72 0q-6-6-12 0q-6-6-12 0q-6-6-12 0q-6-6-12 0q-6-6-12 0q-6-6-12 0z"/><path class="f1" d="M60 14a36 30 0 0 1 36 30q-6-6-12 0q-6-6-12 0q-6-6-12 0z"/><path class="st" d="M60 44v22a6 6 0 0 0 12 0" style="stroke-width:4"/><circle class="ac" cx="60" cy="13" r="3.5"/>`,
+startup:sh+B(60,70,26,6)+`<path class="f3" d="M60 10C72 20 76 36 72 56H48C44 36 48 20 60 10Z"/><path class="f1" d="M60 10C72 20 76 36 72 56H62C66 36 66 22 60 10Z"/><circle class="f2" cx="60" cy="32" r="7"/><circle class="f1" cx="60" cy="32" r="4"/><path class="ac" d="M48 44L38 58H48ZM72 44L82 58H72Z"/><path class="ac" d="M52 58h16l-8 14z"/>`
+};
+const icon=(k,vb='0 0 120 90')=>`<svg class="ic" viewBox="${vb}" aria-hidden="true">${I[k]}</svg>`;
+const art=(o,cls='art')=>o.img?`<div class="${cls} photo"><img src="${o.img}" alt="" style="object-position:${o.pos||'50% 50%'}" loading="lazy" decoding="async"></div>`:`<div class="${cls}">${icon(o.k)}</div>`;
+
+/* ---------- data ---------- */
+const svcs=[
+{k:'admin',img:'img/admin.jpg',t:'Admin and operations',d:'Inbox triage, scheduling, data entry and the daily admin that eats your mornings.',l:['Inbox and calendar management','CRM and spreadsheet updates','Document prep and filing','Vendor and order follow-ups']},
+{k:'exec',img:'img/executive.jpg',pos:'70% 35%',t:'Executive assistance',d:'A right hand for founders and leaders who need their time protected.',l:['Diary and meeting coordination','Travel planning and bookings','Meeting notes and action tracking','Personal errands and reminders']},
+{k:'support',t:'Customer support',d:'Email, chat and phone support during your business hours, with extended hours if you need them.',l:['Help desk tickets in Zendesk or Freshdesk','Live chat and call answering','Order, refund and returns handling','Weekly support reports']},
+{k:'books',t:'Bookkeeping and finance',d:'Clean books every month, ready for your accountant.',l:['QuickBooks and Xero bookkeeping','Invoicing and payment follow-up','Bank reconciliation','Payroll and expense prep']},
+{k:'mkt',t:'Digital marketing',d:'Consistent posting, campaigns and reporting without hiring an agency.',l:['Social media scheduling','Email campaigns and newsletters','SEO content updates','Ads and analytics reporting']},
+{k:'research',t:'Research and data',d:'Clear answers and tidy data you can act on.',l:['Lead lists and prospect research','Market and competitor tracking','Data cleanup and enrichment','Survey and report summaries']},
+{k:'it',t:'IT and web support',d:'Day-to-day tech handled before it becomes a fire.',l:['Website and store updates','User accounts and access','Helpdesk for your team','WordPress and Shopify upkeep']},
+{k:'auto',t:'AI and automation',d:'We set up the tools, then keep a human in the loop.',l:['Zapier and Make workflows','AI assistants for drafts and triage','Automated reports and dashboards','Process documentation']}];
+const inds=[
+{k:'house',t:'Real estate',l:['Listing uploads and MLS updates','Lead follow-up and showings','Transaction coordination']},
+{k:'health',t:'Healthcare',l:['Appointment scheduling','Insurance verification','Patient intake and records admin']},
+{k:'shop',t:'E-commerce',l:['Product listings and catalog updates','Order and returns support','Inventory and supplier follow-up']},
+{k:'legal',t:'Law firms',l:['Client intake and scheduling','Document formatting and filing','Billing and time-entry support']},
+{k:'insure',t:'Insurance (P&C personal lines)',l:['8+ years supporting agencies','Quoting, issuance and endorsements','Renewals, remarketing and claims follow-up']},
+{k:'startup',t:'Startups and agencies',l:['Founder and team admin','Investor update prep','Client reporting and project tracking']}];
+const steps=[
+{k:'support',t:'Book a free call',d:'A 30-minute conversation about your tasks, tools and hours. You leave with a clear hand-off list.'},
+{k:'research',t:'Meet your shortlist',d:'Within 48 hours we introduce candidates chosen for your work. You interview and pick.'},
+{k:'auto',t:'Start delegating',d:'A trial week with a success manager. We document your processes so nothing depends on memory.'},
+{k:'books',t:'Grow the team',d:'Add hours, skills or a second assistant whenever you need them, on the same monthly plan.'}];
+const plans=[
+{n:'Part-time',p:'$1,040',u:'per month',h:'80 hours a month, about $13 an hour',l:['One dedicated assistant','Works your U.S. business hours','Success manager check-ins','Backup cover for leave']},
+{n:'Full-time',p:'$1,920',u:'per month',h:'160 hours a month, about $12 an hour',hot:1,l:['Everything in Part-time','Priority matching','Weekly performance report','Process documentation']},
+{n:'Team',p:'Custom',u:'',h:'Two or more people, mixed skills',l:['Assistants, support and finance','Shared team lead','Extended or weekend hours on request','Volume pricing']}];
+const pc={lines:['Auto','Homeowners','Renters','Condo','Dwelling fire','Umbrella','Motorcycle and RV','Boat and watercraft','Flood'],
+tasks:['Quoting and rating in comparative raters','New business entry and policy issuance','Endorsements and policy changes','Renewal reviews and remarketing','Cancellations, reinstatements and non-pay notices','Evidence of insurance, ID cards and mortgagee requests','Claims first-notice support and follow-up','MVR, CLUE and loss run requests','Carrier downloads and document indexing','Commission and direct-bill reconciliation'],
+sys:['EZLynx','Applied Epic','AMS360','HawkSoft','NowCerts','QQCatalyst','Carrier portals']};
+const vals=[
+{k:'exec',t:'Ownership',d:'Tasks are finished, not just started. Your assistant follows through without chasing.'},
+{k:'support',t:'Clear communication',d:'Daily updates in your channel, questions asked early, nothing left in limbo.'},
+{k:'health',t:'Data security',d:'NDAs, least-privilege access and secure password managers by default.'},
+{k:'auto',t:'Continuity',d:'Documented processes and trained backups, so work never stops for a sick day.'}];
+const tools=['Google Workspace','Microsoft 365','Slack','HubSpot','Salesforce','QuickBooks','Xero','Shopify','Zendesk','Asana','Notion','Canva','Zapier','WordPress'];
+const faq1=[['How fast can I start?','Most clients meet a shortlist within 48 hours of the first call and start the trial week the following Monday.'],['Will I work with the same person every day?','Yes. You get one dedicated assistant who learns your business. A trained backup covers leave so work never pauses.'],['How do you keep my data safe?','Every team member signs an NDA, uses a password manager and gets only the access their tasks need. We can sign your own NDA too.'],['What if it isn\'t a good fit?','Tell your success manager. We introduce a replacement at no extra cost and hand over the process notes.']];
+const faq2=[['Are there setup fees?','No setup or recruiting fees. You pay the monthly plan from the first week.'],['What happens to unused hours?','Up to 10% of unused hours roll into the next month on Full-time and Team plans.'],['Can I change plans?','Yes. Move between plans or cancel with 30 days\' notice.'],['How do I pay?','Monthly by card or bank transfer, invoiced at the start of each month.']];
+
+const $=s=>document.querySelector(s);
+$('#homeServices').innerHTML=svcs.map(s=>`<a class="card tilt" href="#services">${art(s)}<h3>${s.t}</h3><p>${s.d}</p></a>`).join('');
+$('#homeSteps').innerHTML=steps.slice(0,3).map(s=>`<div class="step">${art(s)}<h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+$('#svcList').innerHTML=svcs.map(s=>`<article class="svc">${art(s)}<div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+$('#tools').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
+$('#indList').innerHTML=inds.map(s=>`<article class="card ind tilt">${art(s)}<h3>${s.t}</h3><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#howSteps').innerHTML=steps.map(s=>`<div class="step">${art(s)}<div><h3 style="font-size:24px">${s.t}</h3><p style="margin-top:8px;font-size:17px">${s.d}</p></div></div>`).join('');
+$('#funnel').innerHTML=[['Every applicant',100],['Pass a skills test',80],['Pass a live interview',62],['Complete a paid trial task',46],['Join a client team',32]].map(([t,w])=>`<div><span style="width:${w}%;min-width:min(100%,15em)">${t}</span></div>`).join('');
+const fq=a=>a.map(([q,x])=>`<details><summary>${q}</summary><p>${x}</p></details>`).join('');
+$('#faq1').innerHTML=fq(faq1);$('#faq2').innerHTML=fq(faq2);
+$('#plans').innerHTML=plans.map(p=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="tag">Most chosen</span>':''}<h3 style="font-size:22px">${p.n}</h3><div class="price">${p.p} <small>${p.u}</small></div><p style="color:var(--mut)">${p.h}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'b1':'b3'}" href="#contact" style="justify-self:start;margin-top:6px">${p.p==='Custom'?'Talk to us':'Choose '+p.n}</a></div>`).join('');
+$('#values').innerHTML=vals.map(s=>`<div class="card">${art(s)}<h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+$('#fNeed').innerHTML='<option>P&amp;C insurance support</option>'+svcs.map(s=>`<option>${s.t}</option>`).join('')+'<option>Several of these</option>';
+const pcBody=`<div><h3>Personal lines we work on</h3><div class="chips sm">${pc.lines.map(x=>`<span>${x}</span>`).join('')}</div></div><div><h3>Tasks we take off your desk</h3><ul class="ticks">${pc.tasks.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>Systems we work in</h3><div class="chips sm">${pc.sys.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="guard"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V4z" fill="#123d73"/><path d="M6 10l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Your licensed agents stay in control. Our team handles the non-licensed service and processing work, and anything that needs advice, binding or a signature goes back to your licensed staff.</span></p>`;
+$('#pcPanel').innerHTML=pcBody;
+$('#pcFeat').innerHTML=`<div class="art">${icon('insure')}</div><div style="display:grid;gap:18px;align-content:start"><div><span class="tag">Our specialty · 8+ years</span><h3 style="font-size:26px">P&amp;C insurance support, personal lines</h3><p style="color:var(--mut);margin-top:8px">Back-office and customer service support for insurance agencies, from quoting to renewals, handled by assistants who already know the business.</p></div>${pcBody}</div>`;
+$('#yr').textContent=new Date().getFullYear();
+/* about art: a team of blocks around a globe */
+$('#aboutArt').innerHTML=`<ellipse class="sh" cx="60" cy="104" rx="46" ry="6"/>`+B(60,84,44,10)+`<circle class="f1" cx="60" cy="50" r="28"/><path class="f2" d="M44 36q8-6 14 0t10 8q-4 8-12 6t-12-14zM62 64q8-2 12 4q-6 6-14 4z"/><ellipse cx="60" cy="50" rx="44" ry="14" fill="none" stroke="#e63946" stroke-width="3" transform="rotate(-20 60 50)"/><circle class="ac" cx="100" cy="36" r="5"/><circle class="f3" cx="20" cy="66" r="4"/>`;
+
+/* ---------- 24h dial ---------- */
+const dial=$('#dial'),C=160,RR=118;
+const pt=(h,r)=>{const a=(h/24)*Math.PI*2-Math.PI/2;return[C+Math.cos(a)*r,C+Math.sin(a)*r]};
+const arc=(h0,h1,r)=>{const[a,b]=pt(h0,r),[c,d]=pt(h1,r),span=((h1-h0+24)%24);return`M${a.toFixed(1)} ${b.toFixed(1)}A${r} ${r} 0 ${span>12?1:0} 1 ${c.toFixed(1)} ${d.toFixed(1)}`};
+const zones=[['Eastern','America/New_York'],['Central','America/Chicago'],['Mountain','America/Denver'],['Pacific','America/Los_Angeles']];
+const drawDial=()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60;let s=`<circle cx="${C}" cy="${C}" r="${RR+26}" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>`;
+for(let i=0;i<24;i++){const[a,b]=pt(i,RR+20),[c,d]=pt(i,RR+(i%6?14:8));s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="rgba(255,255,255,${i%6?.25:.6})" stroke-width="${i%6?1.5:2.5}"/>`}
+s+=`<circle cx="${C}" cy="${C}" r="${RR}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="16"/><circle cx="${C}" cy="${C}" r="${RR-24}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="16"/>`;
+s+=`<path d="${arc(9,17,RR)}" fill="none" stroke="#cfe6ff" stroke-width="16" stroke-linecap="round"/><path d="${arc(9,17,RR-24)}" fill="none" stroke="#e63946" stroke-width="16" stroke-linecap="round"/>`;
+[[0,'12 am'],[6,'6 am'],[12,'12 pm'],[18,'6 pm']].forEach(([x,l])=>{const[a,b]=pt(x,RR-58);s+=`<text x="${a}" y="${b+5}" text-anchor="middle" fill="#b9cbe3" font-size="13" font-family="Inter">${l}</text>`});
+const[nx,ny]=pt(h,RR+20);s+=`<circle cx="${nx}" cy="${ny}" r="8" fill="#fff" stroke="#061a33" stroke-width="3"/>`;
+s+=`<text x="${C}" y="${C-2}" text-anchor="middle" fill="#fff" font-size="26" font-weight="700" font-family="Sora">Same hours</text><text x="${C}" y="${C+20}" text-anchor="middle" fill="#9fb6d3" font-size="13" font-family="Inter">your time zone</text>`;dial.innerHTML=s;
+const tz=$('#tz');if(tz)tz.innerHTML=zones.map(([z,id])=>{let t='',hh=12,wd='Mon';try{const p=new Intl.DateTimeFormat('en-US',{timeZone:id,hour:'numeric',minute:'2-digit',weekday:'short',hourCycle:'h23'}).formatToParts(n);const g=k=>(p.find(x=>x.type===k)||{}).value;hh=+g('hour');wd=g('weekday');t=new Intl.DateTimeFormat('en-US',{timeZone:id,hour:'numeric',minute:'2-digit'}).format(n)}catch(e){t='--'}const on=hh>=9&&hh<17&&wd!=='Sat'&&wd!=='Sun';return`<div><small>${z}</small><b>${t}</b><em class="${on?'on':'off'}">${on?'Team online':'Back at 9 am'}</em></div>`}).join('')};
+drawDial();setInterval(drawDial,60000);
+
+/* ---------- calculator ---------- */
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const calc=()=>{const h=+$('#hrs').value,l=Math.max(0,+$('#local').value||0),r=+$('#planSel').value,m=h*4.33;$('#hrsOut').textContent=h;
+const a=m*l,b=m*r,mx=Math.max(a,b,1);
+$('#calcBars').innerHTML=[['Local hire',a,'#7fb2e5'],['IRFSHA',b,'#e63946']].map(([t,v,c])=>`<div class="bar"><header><span>${t}</span><b>${money(v)} / mo</b></header><div class="track"><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}"></i></div></div>`).join('');
+$('#saveOut').textContent=money(Math.max(0,a-b))+' / mo'};
+['hrs','local','planSel'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+
+/* ---------- form ---------- */
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const st=$('#fStatus'),n=$('#fName').value.trim(),em=$('#fEmail').value.trim();st.hidden=false;
+if(!n||!/^\S+@\S+\.\S+$/.test(em)){st.textContent='Please add your name and a valid email.';return}
+st.textContent='Thanks, '+n+'. Your request is ready. This preview is not connected to an inbox yet, so nothing was sent.'});
+
+/* ---------- router ---------- */
+const routes=['home','services','industries','how-it-works','pricing','about','contact'],pages=[...document.querySelectorAll('.page')];
+const links=$('#links'),mb=$('#menuBtn');let cur='home';
+mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+const show=()=>{let r=location.hash.slice(1);if(!routes.includes(r))r='home';cur=r;pages.forEach(p=>p.hidden=p.dataset.route!==r);
+links.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+links.classList.remove('open');mb.setAttribute('aria-expanded','false');window.scrollTo(0,0);onScroll()};
+
+/* ---------- scroll effects ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let shape='globe',sx=1.75,smy=1.25;
+const onScroll=()=>{const pg=pages.find(p=>!p.hidden);if(!pg)return;const mid=innerHeight*.5;
+for(const s of pg.querySelectorAll('[data-shape]')){const r=s.getBoundingClientRect();if(r.top<mid&&r.bottom>mid*.6){shape=s.dataset.shape;sx=+s.dataset.x;smy=+s.dataset.my}}
+if(!RM)for(const c of pg.querySelectorAll('.step')){const r=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.top+r.height/2-mid)/innerHeight));c.style.transform=`rotateX(${(d*-16).toFixed(2)}deg) translateZ(${(-Math.abs(d)*60).toFixed(1)}px)`}};
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+if(!RM&&matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.tilt');document.querySelectorAll('.tilt.on').forEach(x=>{if(x!==c){x.classList.remove('on');x.style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('on');c.style.transform=`perspective(800px) rotateY(${px*10}deg) rotateX(${-py*10}deg) translateY(-4px)`});
+addEventListener('hashchange',show);show();
+
+/* ---------- WebGL particle stage ---------- */
+let R=null;const cv=$('#stage');
+if(window.THREE){try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){R=null}}
+if(R){
+const mob=innerWidth<760,N=mob?2800:5600;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x000000,0);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,0,7.2);
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const mk=f=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const p=f(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}return a};
+const tilt=(p,a)=>[p[0],p[1]*Math.cos(a)-p[2]*Math.sin(a),p[1]*Math.sin(a)+p[2]*Math.cos(a)];
+const S={};
+S.globe=mk(i=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.399963,k=1.7;return[Math.cos(t)*r*k,y*k,Math.sin(t)*r*k]});
+const F=[(u,v)=>[u,v,.5],(u,v)=>[u,v,-.5],(u,v)=>[.5,u,v],(u,v)=>[-.5,u,v],(u,v)=>[u,.5,v],(u,v)=>[u,-.5,v]];
+S.blocks=mk(i=>{const c=i%27,gx=c%3-1,gy=(((c/3)|0)%3)-1,gz=((c/9)|0)-1,p=F[(rnd()*6)|0](rnd()-.5,rnd()-.5),s=.66,g=1.02;return[gx*g+p[0]*s,gy*g+p[1]*s,gz*g+p[2]*s]});
+S.helix=mk(i=>{if(i<N*.82){const st=i%2,t=((i/2)|0)/(N*.41),a=t*Math.PI*7+st*Math.PI;return[Math.cos(a)*1.15+(rnd()-.5)*.08,(t-.5)*4.6,Math.sin(a)*1.15+(rnd()-.5)*.08]}const k=(rnd()*30)|0,t=(k+.5)/30,a=t*Math.PI*7,u=rnd()*2-1;return[Math.cos(a)*1.15*u,(t-.5)*4.6,Math.sin(a)*1.15*u]});
+const G=Math.ceil(Math.sqrt(N));
+S.wave=mk(i=>{const x=((i%G)/G-.5)*6.4,z=(((i/G)|0)/G-.5)*6.4,y=Math.sin(x*1.3)*Math.cos(z*1.1)*.5;return tilt([x,y,z],.55)});
+S.tiers=mk(i=>{const t=i%3,w=[2.7,2.1,1.5][t],yy=[-1,0,1][t]*.95,e=rnd()<.45;let x,z;if(e){const q=rnd()*4,u=(rnd()-.5)*w;[x,z]=q<1?[u,w/2]:q<2?[u,-w/2]:q<3?[w/2,u]:[-w/2,u]}else{x=(rnd()-.5)*w;z=(rnd()-.5)*w}return tilt([x,yy,z],.42)});
+S.ring=mk(i=>{const arm=i%3,r=.5+Math.pow(rnd(),.7)*2.1,a=arm*2.094+r*1.6+(rnd()-.5)*.5;return tilt([Math.cos(a)*r,(rnd()-.5)*.12*(2.6-r),Math.sin(a)*r],1.05)});
+S.knot=mk(i=>{const t=i/N*Math.PI*2,p=2,q=3,rr=.62,x=(2+Math.cos(q*t))*Math.cos(p*t)*rr,y=(2+Math.cos(q*t))*Math.sin(p*t)*rr,z=-Math.sin(q*t)*rr,j=.22;return[x+(rnd()-.5)*j,y+(rnd()-.5)*j,z+(rnd()-.5)*j]});
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(S.globe.slice(),3));
+const col=new Float32Array(N*3),ice=new THREE.Color('#cfe6ff'),cor=new THREE.Color('#e63946'),blu=new THREE.Color('#6fa8e8');
+for(let i=0;i<N;i++){const r=rnd(),c=r<.07?cor:r<.35?blu:ice;col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+const tc=document.createElement('canvas');tc.width=tc.height=64;const x2=tc.getContext('2d'),gr=x2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');x2.fillStyle=gr;x2.fillRect(0,0,64,64);
+const mat=new THREE.PointsMaterial({size:mob?.075:.06,map:new THREE.CanvasTexture(tc),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+const grp=new THREE.Group();grp.add(new THREE.Points(geo,mat));scene.add(grp);
+/* task arcs over the globe */
+const arcs=new THREE.Group();grp.add(arcs);const runners=[];
+const sph=(la,lo,r)=>{const a=la*Math.PI/180,b=lo*Math.PI/180;return new THREE.Vector3(Math.cos(a)*Math.cos(b)*r,Math.sin(a)*r,Math.cos(a)*Math.sin(b)*r)};
+[[40,-74,14,121],[51,0,24,67],[-33,151,31,74],[34,-118,24,90],[43,-79,6,3],[25,55,52,13],[-23,-46,41,2]].forEach(([a,b,c,d],k)=>{const p=sph(a,b,1.72),q=sph(c,d,1.72),m=p.clone().add(q).multiplyScalar(.5),L=m.length();m.normalize().multiplyScalar(1.72+Math.max(.5,p.distanceTo(q)*.42));
+const cu=new THREE.QuadraticBezierCurve3(p,m,q),lm=new THREE.LineBasicMaterial({color:0xe63946,transparent:true,opacity:.7});arcs.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cu.getPoints(60)),lm));
+const dm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}),dot=new THREE.Mesh(new THREE.SphereGeometry(.045,10,10),dm);arcs.add(dot);runners.push({cu,dot,o:k*.17,lm,dm})});
+/* US state names floating around the globe */
+const states=['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+let azSp=null,caSp=null;const tags=new THREE.Group();grp.add(tags);const tagList=[],wp=new THREE.Vector3();
+const HL=new Set(['Arizona','California','New York','Texas','Illinois']);const buildTags=()=>{const M=states.length,RS=2.85;states.forEach((n,i)=>{const c=document.createElement('canvas'),x=c.getContext('2d'),fs=56;x.font=`600 ${fs}px Sora, Inter, sans-serif`;const w=Math.ceil(x.measureText(n).width*1.06)+48;c.width=w;c.height=fs+48;x.font=`600 ${fs}px Sora, Inter, sans-serif`;x.textBaseline='middle';const hl=HL.has(n);if(hl){x.font=`700 ${fs}px Sora, Inter, sans-serif`;const az=n==='Arizona';x.shadowColor='rgba(230,57,70,.95)';x.shadowBlur=az?30:18;if(az){x.fillStyle='#ff4d5a';x.fillText(n,24,c.height/2)}x.fillStyle='#ff4d5a';x.fillText(n,24,c.height/2);x.shadowBlur=0;x.fillStyle='#ffffff';x.globalAlpha=.35;x.fillText(n,24,c.height/2);x.globalAlpha=1}else{x.fillStyle='#e4efff';x.fillText(n,24,c.height/2)}
+const tx=new THREE.CanvasTexture(c);tx.minFilter=THREE.LinearFilter;const m=new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false,opacity:0}),sp=new THREE.Sprite(m),hl2=HL.has(n),h=(mob?.26:.22)*(n==='Arizona'?2.3:hl2?1.6:1);sp.userData={hl:hl2,az:n==='Arizona',b:h};sp.scale.set(h*c.width/c.height,h,1);
+const y=1-2*(i+.5)/M,r=Math.sqrt(1-y*y),t=i*2.399963;sp.position.set(Math.cos(t)*r*RS,y*RS*.82,Math.sin(t)*r*RS);if(n==='Arizona'){scene.add(sp);azSp=sp}else if(n==='California'){scene.add(sp);caSp=sp}else tags.add(sp);tagList.push(sp)})};
+(document.fonts&&document.fonts.load?document.fonts.load('600 56px Sora').then(buildTags,buildTags):buildTags());
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+let mx=0,my=0,wG=1,gx=1.75,gy=0,gs=1;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const clock=new THREE.Clock(),P=geo.attributes.position.array;
+const frame=()=>{const t=clock.getElapsedTime(),T=S[shape]||S.globe,k=RM?1:.05,mobi=innerWidth<760;
+for(let i=0;i<P.length;i++)P[i]+=(T[i]-P[i])*k;geo.attributes.position.needsUpdate=true;
+const tx=mobi?0:sx,ty=mobi?smy:0,ts=mobi?.78:1;gx+=(tx-gx)*.05;gy+=(ty-gy)*.05;gs+=(ts-gs)*.05;
+grp.position.set(gx,gy,0);grp.scale.setScalar(gs);
+grp.rotation.y=(RM?0:t*.07)+scrollY*.0011+mx*.3;grp.rotation.x=my*.18+(shape==='globe'?.18:0);
+wG+=((shape==='globe'?1:0)-wG)*.06;arcs.visible=wG>.02;
+tags.rotation.y=-t*.05;if(azSp){const hH=Math.tan(22.5*Math.PI/180)*(cam.position.z-.6),hW=hH*cam.aspect,sw=azSp.scale.x/2;azSp.position.set(Math.min(gx+(1.7+sw)*gs+.25,hW-sw-.15),gy+.25*gs,.6);if(caSp){const cw=caSp.scale.x/2,left=azSp.position.x-sw+.08;caSp.position.set(Math.min(left+cw,hW-cw-.15),azSp.position.y+.4,.6);caSp.material.opacity=wG}}tagList.forEach(sp=>{sp.getWorldPosition(wp);const d=Math.max(0,Math.min(1,(wp.z+2.6)/5.2));sp.material.opacity=(sp.userData.az||sp===caSp)?wG:sp.userData.hl?wG*(.55+.45*d):wG*(.06+.5*d*d);if(sp.userData.hl&&!RM){const k=1+(sp.userData.az?.1:.06)*Math.sin(t*2.2+sp.position.x);sp.scale.set(sp.userData.b*k*sp.material.map.image.width/sp.material.map.image.height,sp.userData.b*k,1)}});runners.forEach(r=>{const u=((t*.18+r.o)%1);r.dot.position.copy(r.cu.getPoint(u));r.lm.opacity=.65*wG;r.dm.opacity=wG});
+R.render(scene,cam);requestAnimationFrame(frame)};
+frame();
+}
+}
+</script>
+</body>
+</html>
