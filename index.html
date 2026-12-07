@@ -88,7 +88,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.card .art,.step .art{aspect-ratio:16/9}.card .art svg,.step .art svg{width:auto;height:88%}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 22px;display:grid;gap:10px;align-content:start;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;text-decoration:none}
 .card:hover{box-shadow:0 18px 40px -22px rgba(11,79,138,.55)}
 .card p{color:var(--mut);font-size:15px}
@@ -135,7 +135,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 
 <style>
 .relay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.relay .fig{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}.side{background:rgba(6,26,51,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(18px,3vw,32px);display:grid;gap:22px}.side .fig{max-width:340px;margin:0 auto}.side .promises{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;border-top:1px solid rgba(255,255,255,.16)}.side .promises div{padding:16px 0 4px}.side .promises b{font-size:20px}.side .note{margin-top:-8px}
+.relay .fig{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}.side{background:rgba(6,26,51,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(18px,3vw,32px);display:grid;gap:22px}.side .fig{max-width:340px;margin:0 auto}.side .promises{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;border-top:1px solid rgba(255,255,255,.16)}.side .promises div{padding:16px 0 4px}.side .promises b{font-size:20px}.side .note{margin-top:-8px}@media(max-width:520px){.side .promises b{font-size:17px}}
 .relay .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:grid;gap:12px;margin-top:26px}
 .legend div{display:flex;gap:12px;align-items:baseline}.tz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}.tz div{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;background:rgba(255,255,255,.04)}.tz b{display:block;font:600 20px Sora,sans-serif;white-space:nowrap}.tz small{display:block;color:#b9cbe3;font-size:13px}.tz em{font-style:normal;font-size:13px;font-weight:600}.tz .on{color:#7ee2a8}.tz .off{color:#9fb6d3}@media(max-width:520px){.tz{grid-template-columns:repeat(2,minmax(0,1fr))}}.legend i{flex:none;width:14px;height:14px;border-radius:4px;transform:translateY(2px)}
@@ -323,7 +323,7 @@ details p{color:var(--mut);padding-bottom:14px;max-width:70ch}
 <style>
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
-.plan{border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:14px;align-content:start;background:var(--paper)}
+.plan{border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--paper)}.plan .tag{align-self:flex-start}.plan .btn{align-self:flex-start;margin-top:auto}.plan ul{margin-bottom:8px}
 .plan.hot{border:2px solid var(--coral);box-shadow:0 24px 50px -30px rgba(230,57,70,.6)}
 .price{font:700 40px Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}.price small{font:500 15px Inter,sans-serif;color:var(--mut)}
 .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
@@ -450,7 +450,7 @@ input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var
 <style>
 footer{background:#04122a;color:#c9d8ec;position:relative;z-index:1}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
-@media(max-width:800px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}@media(max-width:480px){footer .logo img{height:60px}footer .tagl{font-size:12px}}
 footer h3{color:#fff;font-size:16px;margin-bottom:12px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 footer ul a{text-decoration:none;display:inline-block;padding:6px 0}footer ul a:hover{color:#fff}
@@ -542,12 +542,13 @@ $('#howSteps').innerHTML=steps.map(s=>`<div class="step">${art(s)}<div><h3 style
 $('#funnel').innerHTML=[['Every applicant',100],['Pass a skills test',80],['Pass a live interview',62],['Complete a paid trial task',46],['Join a client team',32]].map(([t,w])=>`<div><span style="width:${w}%;min-width:min(100%,15em)">${t}</span></div>`).join('');
 const fq=a=>a.map(([q,x])=>`<details><summary>${q}</summary><p>${x}</p></details>`).join('');
 $('#faq1').innerHTML=fq(faq1);$('#faq2').innerHTML=fq(faq2);
-$('#plans').innerHTML=plans.map(p=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="tag">Most chosen</span>':''}<h3 style="font-size:22px">${p.n}</h3><div class="price">${p.p} <small>${p.u}</small></div><p style="color:var(--mut)">${p.h}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'b1':'b3'}" href="#contact" style="justify-self:start;margin-top:6px">${p.p==='Custom'?'Talk to us':'Choose '+p.n}</a></div>`).join('');
+$('#plans').innerHTML=plans.map(p=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="tag">Most chosen</span>':''}<h3 style="font-size:22px">${p.n}</h3><div class="price">${p.p} <small>${p.u}</small></div><p style="color:var(--mut)">${p.h}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'b1':'b3'}" href="#contact">${p.p==='Custom'?'Talk to us':'Choose '+p.n}</a></div>`).join('');
 $('#values').innerHTML=vals.map(s=>`<div class="card">${art(s)}<h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
 $('#fNeed').innerHTML='<option>P&amp;C insurance support</option>'+svcs.map(s=>`<option>${s.t}</option>`).join('')+'<option>Several of these</option>';
 const pcBody=`<div><h3>Personal lines we work on</h3><div class="chips sm">${pc.lines.map(x=>`<span>${x}</span>`).join('')}</div></div><div><h3>Tasks we take off your desk</h3><ul class="ticks">${pc.tasks.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>Systems we work in</h3><div class="chips sm">${pc.sys.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="guard"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V4z" fill="#123d73"/><path d="M6 10l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Your licensed agents stay in control. Our team handles the non-licensed service and processing work, and anything that needs advice, binding or a signature goes back to your licensed staff.</span></p>`;
 $('#pcPanel').innerHTML=pcBody;
 $('#pcFeat').innerHTML=`<div class="art">${icon('insure')}</div><div style="display:grid;gap:18px;align-content:start"><div><span class="tag">Our specialty · 8+ years</span><h3 style="font-size:26px">P&amp;C insurance support, personal lines</h3><p style="color:var(--mut);margin-top:8px">Back-office and customer service support for insurance agencies, from quoting to renewals, handled by assistants who already know the business.</p></div>${pcBody}</div>`;
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
 $('#yr').textContent=new Date().getFullYear();
 /* about art: a team of blocks around a globe */
 $('#aboutArt').innerHTML=`<ellipse class="sh" cx="60" cy="104" rx="46" ry="6"/>`+B(60,84,44,10)+`<circle class="f1" cx="60" cy="50" r="28"/><path class="f2" d="M44 36q8-6 14 0t10 8q-4 8-12 6t-12-14zM62 64q8-2 12 4q-6 6-14 4z"/><ellipse cx="60" cy="50" rx="44" ry="14" fill="none" stroke="#e63946" stroke-width="3" transform="rotate(-20 60 50)"/><circle class="ac" cx="100" cy="36" r="5"/><circle class="f3" cx="20" cy="66" r="4"/>`;
