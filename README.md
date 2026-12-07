@@ -4,9 +4,9 @@ Single-page website with a 3D scroll animation (Three.js), built for IRFSHA Outs
 
 ## Files
 - `index.html` - the whole site: pages, styles and scripts
-- `logo-v3.png` - header and footer logo (tagline is live text)
+- `logo-gemini.png` - logo for dark backgrounds (tagline is live text)
 - `logo-color.png` - full-colour logo on a transparent background
-- `icon-v2.png` - globe icon, used as the browser tab icon
+- `icon-gemini.png` - globe icon, used as the browser tab icon
 - `img/` - section photos
 
 ## Run locally
