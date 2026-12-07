@@ -91,7 +91,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 @media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.card .art,.step .art{aspect-ratio:16/9}.card .art svg,.step .art svg{width:auto;height:88%}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 22px;display:grid;gap:10px;align-content:start;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;text-decoration:none}
 .card:hover{box-shadow:0 18px 40px -22px rgba(11,79,138,.55)}
-.card p{color:var(--mut);font-size:15px}
+.card p{color:var(--mut);font-size:15px}.card p.sub,.svc p.sub{color:var(--ink);font-weight:700;font-size:15px;margin:-4px 0 0}
 .art{background:var(--tint);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
 .art svg{width:82%;height:auto}.art.photo{display:block;background:var(--line)}.art.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}.card:hover .art.photo img{transform:scale(1.05)}
 .ic .f0{fill:#083a66}.ic .f1{fill:#0b4f8a}.ic .f2{fill:#7fb2e5}.ic .f3{fill:#fff}.ic .ac{fill:#e63946}.ic .sh{fill:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -495,7 +495,7 @@ const art=(o,cls='art')=>o.img?`<div class="${cls} photo"><img src="${o.img}" al
 
 /* ---------- data ---------- */
 const svcs=[
-{k:'admin',img:'img/admin.jpg',t:'Admin and operations',d:'Inbox triage, scheduling, data entry and the daily admin that eats your mornings.',l:['Inbox and calendar management','CRM and spreadsheet updates','Document prep and filing','Vendor and order follow-ups']},
+{k:'admin',img:'img/admin.jpg',t:'Admin and operations',sub:'Keep Your Business Running Smoothly',d:'Inbox triage, scheduling, data entry and the daily admin that eats your mornings.',l:['Inbox and calendar management','CRM and spreadsheet updates','Document prep and filing','Vendor and order follow-ups']},
 {k:'exec',img:'img/executive.jpg',pos:'70% 35%',t:'Executive assistance',d:'A right hand for founders and leaders who need their time protected.',l:['Diary and meeting coordination','Travel planning and bookings','Meeting notes and action tracking','Personal errands and reminders']},
 {k:'support',t:'Customer support',d:'Email, chat and phone support during your business hours, with extended hours if you need them.',l:['Help desk tickets in Zendesk or Freshdesk','Live chat and call answering','Order, refund and returns handling','Weekly support reports']},
 {k:'books',t:'Bookkeeping and finance',d:'Clean books every month, ready for your accountant.',l:['QuickBooks and Xero bookkeeping','Invoicing and payment follow-up','Bank reconciliation','Payroll and expense prep']},
@@ -532,9 +532,9 @@ const faq1=[['How fast can I start?','Most clients meet a shortlist within 48 ho
 const faq2=[['Are there setup fees?','No setup or recruiting fees. You pay the monthly plan from the first week.'],['What happens to unused hours?','Up to 10% of unused hours roll into the next month on Full-time and Team plans.'],['Can I change plans?','Yes. Move between plans or cancel with 30 days\' notice.'],['How do I pay?','Monthly by card or bank transfer, invoiced at the start of each month.']];
 
 const $=s=>document.querySelector(s);
-$('#homeServices').innerHTML=svcs.map(s=>`<a class="card tilt" href="#services">${art(s)}<h3>${s.t}</h3><p>${s.d}</p></a>`).join('');
+$('#homeServices').innerHTML=svcs.map(s=>`<a class="card tilt" href="#services">${art(s)}<h3>${s.t}</h3>${s.sub?`<p class="sub">${s.sub}</p>`:''}<p>${s.d}</p></a>`).join('');
 $('#homeSteps').innerHTML=steps.slice(0,3).map(s=>`<div class="step">${art(s)}<h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
-$('#svcList').innerHTML=svcs.map(s=>`<article class="svc">${art(s)}<div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+$('#svcList').innerHTML=svcs.map(s=>`<article class="svc">${art(s)}<div><h3>${s.t}</h3>${s.sub?`<p class="sub">${s.sub}</p>`:''}<p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
 $('#tools').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
 $('#indList').innerHTML=inds.map(s=>`<article class="card ind tilt">${art(s)}<h3>${s.t}</h3><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 $('#howSteps').innerHTML=steps.map(s=>`<div class="step">${art(s)}<div><h3 style="font-size:24px">${s.t}</h3><p style="margin-top:8px;font-size:17px">${s.d}</p></div></div>`).join('');
