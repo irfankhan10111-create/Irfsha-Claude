@@ -40,7 +40,7 @@ p{margin:0}a{color:inherit}
 header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
 .nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:20px;letter-spacing:.01em}
-.logo{display:inline-grid;gap:3px;text-decoration:none}.logo img{display:block;height:56px;width:auto}.tagl{display:block;font:600 11px/1 Montserrat,Inter,sans-serif;color:#c8d6ea;text-align:justify;text-align-last:justify;white-space:nowrap;letter-spacing:.02em}footer .logo img{height:80px}footer .tagl{font-size:15.5px}@media(max-width:480px){.logo img{height:48px}.tagl{font-size:9.5px}}
+.logo{display:inline-grid;gap:3px;text-decoration:none}.logo img{display:block;height:56px;width:auto}.logo video{display:block;height:56px;width:auto;aspect-ratio:604/216;border-radius:10px;object-fit:cover;background:#f0f0ed;box-shadow:0 4px 14px -6px rgba(0,0,0,.5)}footer .logo video{height:80px;border-radius:14px}@media(max-width:480px){.logo video{height:46px}footer .logo video{height:64px}}.tagl{display:block;font:600 11px/1 Montserrat,Inter,sans-serif;color:#c8d6ea;text-align:justify;text-align-last:justify;white-space:nowrap;letter-spacing:.02em}footer .logo img{height:80px}footer .tagl{font-size:15.5px}@media(max-width:480px){.logo img{height:48px}.tagl{font-size:9.5px}}
 .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;color:#d6e3f3}
 .links a:hover,.links a[aria-current=page]{color:#fff;background:rgba(255,255,255,.08)}
@@ -52,7 +52,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 <canvas id="stage" aria-hidden="true"></canvas>
 <header>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="#home" aria-label="IRFSHA Outsourcing home"><img src="logo-gemini.png" alt="IRFSHA Outsourcing" width="887" height="340"><span class="tagl">YOUR VIRTUAL PARTNER</span></a>
+    <a class="logo" href="#home" aria-label="IRFSHA Outsourcing home"><video class="logov" src="logo-anim.mp4" poster="logo-anim-poster.jpg" width="604" height="216" autoplay muted loop playsinline disablepictureinpicture aria-label="IRFSHA Outsourcing"></video><span class="tagl">YOUR VIRTUAL PARTNER</span></a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
     <div class="links" id="links">
       <a href="#services">Services</a><a href="#industries">Industries</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
@@ -458,7 +458,7 @@ footer ul a{text-decoration:none;display:inline-block;padding:6px 0}footer ul a:
 <footer class="band">
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="#home"><img src="logo-gemini.png" alt="IRFSHA Outsourcing" width="887" height="340"><span class="tagl">YOUR VIRTUAL PARTNER</span></a><p style="margin-top:14px;max-width:34ch">Managed virtual assistants, support and back-office teams for growing businesses.</p></div>
+      <div><a class="logo" href="#home"><video class="logov" src="logo-anim.mp4" poster="logo-anim-poster.jpg" width="604" height="216" autoplay muted loop playsinline disablepictureinpicture aria-label="IRFSHA Outsourcing"></video><span class="tagl">YOUR VIRTUAL PARTNER</span></a><p style="margin-top:14px;max-width:34ch">Managed virtual assistants, support and back-office teams for growing businesses.</p></div>
       <div><h3>Services</h3><ul><li><a href="#services">P&amp;C insurance support</a></li><li><a href="#services">Admin &amp; Operations</a></li><li><a href="#services">Customer Support</a></li><li><a href="#services">Bookkeeping &amp; Finance</a></li><li><a href="#services">Digital marketing</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#industries">Industries</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="#contact">Book a free call</a></li><li><span>hello@irfsha.com</span></li><li><span>+1 (555) 014-2290</span></li></ul></div>
@@ -548,6 +548,7 @@ const pcBody=`<div><h3>Personal lines we work on</h3><div class="chips sm">${pc.
 $('#pcPanel').innerHTML=pcBody;
 $('#pcFeat').innerHTML=`<div class="art">${icon('insure')}</div><div style="display:grid;gap:18px;align-content:start"><div><span class="tag">Our specialty · 8+ years</span><h3 style="font-size:26px">P&amp;C insurance support, personal lines</h3><p style="color:var(--mut);margin-top:8px">Back-office and customer service support for insurance agencies, from quoting to renewals, handled by assistants who already know the business.</p></div>${pcBody}</div>`;
 document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.logov').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 $('#yr').textContent=new Date().getFullYear();
 /* about art: a team of blocks around a globe */
 $('#aboutArt').innerHTML=`<ellipse class="sh" cx="60" cy="104" rx="46" ry="6"/>`+B(60,84,44,10)+`<circle class="f1" cx="60" cy="50" r="28"/><path class="f2" d="M44 36q8-6 14 0t10 8q-4 8-12 6t-12-14zM62 64q8-2 12 4q-6 6-14 4z"/><ellipse cx="60" cy="50" rx="44" ry="14" fill="none" stroke="#e63946" stroke-width="3" transform="rotate(-20 60 50)"/><circle class="ac" cx="100" cy="36" r="5"/><circle class="f3" cx="20" cy="66" r="4"/>`;

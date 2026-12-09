@@ -6,6 +6,8 @@ Single-page website with a 3D scroll animation (Three.js), built for IRFSHA Outs
 - `index.html` - the whole site: pages, styles and scripts
 - `logo-gemini.png` - logo for dark backgrounds (tagline is live text)
 - `logo-color.png` - full-colour logo on a transparent background
+- `logo-anim.mp4` - animated logo used in the header and footer (silent, loops)
+- `logo-anim-poster.jpg` - still frame shown before the video plays
 - `icon-gemini.png` - globe icon, used as the browser tab icon
 - `img/` - section photos
 
