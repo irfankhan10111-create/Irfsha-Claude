@@ -362,7 +362,7 @@ input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var
       <div>
         <div class="field"><label for="hrs">Hours per week <output id="hrsOut">20</output></label><input type="range" id="hrs" min="5" max="40" step="5" value="20"></div>
         <div class="field"><label for="local">Local cost per hour, all-in (USD)</label><input type="number" id="local" min="10" max="200" value="38" inputmode="decimal"></div>
-        <div class="field"><label for="planSel">IRFSHA plan rate</label><select id="planSel"><option value="10">Part-time, $10 per hour</option><option value="10" selected>Full-time, $10 per hour</option></select></div>
+        <div class="field"><label for="planSel">IRFSHA plan rate</label><select id="planSel"><option value="10">Part-time, $10 per hour</option><option value="10" selected>Full-time, $10 per hour</option><option value="9">Team of 2 or more, $9 per hour</option></select></div>
       </div>
       <div>
         <div class="bars" id="calcBars"></div>
@@ -519,7 +519,7 @@ const steps=[
 const plans=[
 {n:'Part-time',p:'$800',u:'per month',h:'80 hours a month, $10 an hour',l:['One dedicated assistant','Works your U.S. business hours','Success manager check-ins','Backup cover for leave']},
 {n:'Full-time',p:'$1,600',u:'per month',h:'160 hours a month, $10 an hour',hot:1,l:['Everything in Part-time','Priority matching','Weekly performance report','Process documentation']},
-{n:'Team',p:'Custom',u:'',h:'Two or more people, mixed skills',l:['Assistants, support and finance','Shared team lead','Extended or weekend hours on request','Volume pricing']}];
+{n:'Team',p:'$9',u:'per hour',h:'Two or more people, mixed skills, $9 an hour each',l:['Assistants, support and finance','Shared team lead','Extended or weekend hours on request','Volume pricing']}];
 const pc={lines:['Auto','Homeowners','Renters','Condo','Dwelling fire','Umbrella','Motorcycle and RV','Boat and watercraft','Flood'],
 tasks:['Quoting and rating in comparative raters','New business entry and policy issuance','Endorsements and policy changes','Renewal reviews and remarketing','Cancellations, reinstatements and non-pay notices','Evidence of insurance, ID cards and mortgagee requests','Claims first-notice support and follow-up','MVR, CLUE and loss run requests','Carrier downloads and document indexing','Commission and direct-bill reconciliation'],
 sys:['EZLynx','Applied Epic','AMS360','HawkSoft','NowCerts','QQCatalyst','Carrier portals']};
