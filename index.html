@@ -85,7 +85,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 
 <style>
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:44px}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}.head .oneline,.head .ask{grid-column:1/-1}.ask{font:600 clamp(28px,3.6vw,44px)/1.08 Sora,Inter,sans-serif;letter-spacing:-.02em;text-wrap:balance;color:var(--coral);margin:0 0 -6px}@media(min-width:761px){.head .oneline,.head .ask{font-size:min(40px,3.4vw)}}@media(max-width:760px){.brk{display:none}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}.head .oneline,.head .ask{grid-column:1/-1}.ask{font:600 clamp(28px,3.6vw,44px)/1.08 Sora,Inter,sans-serif;letter-spacing:-.02em;text-wrap:balance;color:var(--coral);margin:0 0 -6px}@media(min-width:900px){.head .oneline,.head .ask{white-space:nowrap;font-size:30px}}@media(max-width:760px){.brk{display:none}}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.card .art,.step .art{aspect-ratio:16/9}.card .art svg,.step .art svg{width:auto;height:88%}}
@@ -101,7 +101,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
   <div class="wrap">
     <div class="head">
       <p class="ask">Is your busy schedule keeping you from growing your business?</p>
-      <h2 class="oneline zoomy">Focus on Growing Your Business.<br class="brk"> Let Your Virtual Assistant Handle the Rest.</h2>
+      <h2 class="oneline zoomy">Focus on Growing Your Business. Let Your Virtual Assistant Handle the Rest.</h2>
     </div>
     <div class="grid4" id="homeServices"></div>
     <div class="row" style="margin-top:32px"><a class="btn b3" href="#services">All services and tasks</a></div>
@@ -550,6 +550,8 @@ $('#pcPanel').innerHTML=pcBody;
 $('#pcFeat').innerHTML=`<div class="art">${icon('insure')}</div><div style="display:grid;gap:18px;align-content:start"><div><span class="tag">Our specialty · 8+ years</span><h3 style="font-size:26px">P&amp;C insurance support, personal lines</h3><p style="color:var(--mut);margin-top:8px">Back-office and customer service support for insurance agencies, from quoting to renewals, handled by assistants who already know the business.</p></div>${pcBody}</div>`;
 document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.logov').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+const fitPair=()=>{const els=[...document.querySelectorAll('.head .ask,.head .oneline')];if(!els.length)return;if(innerWidth<900){els.forEach(e=>e.style.fontSize='');return}let f=36;const fits=()=>els.every(e=>e.scrollWidth<=e.clientWidth+1);els.forEach(e=>e.style.fontSize=f+'px');while(!fits()&&f>16){f-=.5;els.forEach(e=>e.style.fontSize=f+'px')}};
+fitPair();addEventListener('resize',fitPair);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPair);addEventListener('hashchange',()=>setTimeout(fitPair,50));
 $('#yr').textContent=new Date().getFullYear();
 /* about art: a team of blocks around a globe */
 $('#aboutArt').innerHTML=`<ellipse class="sh" cx="60" cy="104" rx="46" ry="6"/>`+B(60,84,44,10)+`<circle class="f1" cx="60" cy="50" r="28"/><path class="f2" d="M44 36q8-6 14 0t10 8q-4 8-12 6t-12-14zM62 64q8-2 12 4q-6 6-14 4z"/><ellipse cx="60" cy="50" rx="44" ry="14" fill="none" stroke="#e63946" stroke-width="3" transform="rotate(-20 60 50)"/><circle class="ac" cx="100" cy="36" r="5"/><circle class="f3" cx="20" cy="66" r="4"/>`;
