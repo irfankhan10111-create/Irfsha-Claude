@@ -85,7 +85,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 
 <style>
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:44px}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}.head .oneline{grid-column:1/-1}@media(min-width:761px){.head .oneline{white-space:nowrap;font-size:min(40px,3.05vw)}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}.head .oneline,.head .ask{grid-column:1/-1}.ask{font:600 clamp(18px,1.8vw,22px)/1.3 Sora,Inter,sans-serif;color:var(--coral);margin:0 0 -10px}@media(min-width:761px){.head .oneline{font-size:min(40px,3.4vw)}}@media(max-width:760px){.brk{display:none}}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.card .art,.step .art{aspect-ratio:16/9}.card .art svg,.step .art svg{width:auto;height:88%}}
@@ -100,7 +100,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 <section class="paper band">
   <div class="wrap">
     <div class="head">
-      <h2 class="oneline zoomy">Focus on Growing Your Business. We'll Handle the Rest.</h2>
+      <p class="ask">Is your busy schedule keeping you from growing your business?</p>
+      <h2 class="oneline zoomy">Focus on Growing Your Business.<br class="brk"> Let Your Virtual Assistant Handle the Rest.</h2>
     </div>
     <div class="grid4" id="homeServices"></div>
     <div class="row" style="margin-top:32px"><a class="btn b3" href="#services">All services and tasks</a></div>
