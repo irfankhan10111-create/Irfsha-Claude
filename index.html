@@ -92,7 +92,20 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 @media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.card .art,.step .art{aspect-ratio:16/9}.card .art svg,.step .art svg{width:auto;height:88%}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 22px;display:grid;gap:10px;align-content:start;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;text-decoration:none}
 .card:hover{box-shadow:0 18px 40px -22px rgba(11,79,138,.55)}
-.card p{color:var(--mut);font-size:15px}.card p.sub,.svc p.sub{color:var(--ink);font-weight:700;font-size:15px;margin:-4px 0 0}
+.card p{color:var(--mut);font-size:15px}
+.svcbtn{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.svcbtn .more{display:inline-flex;align-items:center;gap:6px;color:var(--coral);font-weight:600;font-size:15px}.svcbtn .more::after{content:"→";transition:transform .2s}.svcbtn:hover .more::after{transform:translateX(4px)}
+.svcbtn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+#svcDlg{border:0;padding:0;border-radius:24px;max-width:min(880px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+#svcDlg::backdrop{background:rgba(4,14,30,.66);backdrop-filter:blur(4px)}
+#svcDlg[open]{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+#svcDlgBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:24px;align-items:center}
+#svcDlgBody .dart{aspect-ratio:4/3;border-radius:16px}
+#svcDlgBody h3{font-size:26px}#svcDlgBody p{color:var(--mut);margin:10px 0 14px}
+#svcDlgBody ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+#svcDlgBody li{padding-left:20px;position:relative}#svcDlgBody li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--coral)}
+#svcDlgX{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(6,26,51,.72);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+@media(max-width:640px){#svcDlgBody{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}#svcDlgBody h3{font-size:22px}}.card p.sub,.svc p.sub{color:var(--ink);font-weight:700;font-size:15px;margin:-4px 0 0}
 .art{background:var(--tint);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
 .art svg{width:82%;height:auto}.art.photo{display:block;background:var(--line)}.art.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}.card:hover .art.photo img{transform:scale(1.05)}
 .ic .f0{fill:#083a66}.ic .f1{fill:#0b4f8a}.ic .f2{fill:#7fb2e5}.ic .f3{fill:#fff}.ic .ac{fill:#e63946}.ic .sh{fill:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -105,6 +118,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
       <h2 class="oneline zoomy">Focus on Growing Your Business. Let Your Virtual Assistant Handle the Rest.</h2>
     </div>
     <div class="grid4" id="homeServices"></div>
+    <dialog id="svcDlg" aria-labelledby="svcDlgT"><button type="button" id="svcDlgX" aria-label="Close">×</button><div id="svcDlgBody"></div></dialog>
     <div class="row" style="margin-top:32px"><a class="btn b3" href="#services">All services and tasks</a></div>
     <div class="homerail" aria-label="Business tools our assistants use">
       <p>Tools our assistants work in every day</p>
@@ -549,7 +563,13 @@ const faq1=[['How fast can I start?','Most clients meet their shortlist and star
 const faq2=[['Are there setup fees?','No setup or recruiting fees. You pay the monthly plan from the first week.'],['What happens to unused hours?','Up to 10% of unused hours roll into the next month on Full-time and Team plans.'],['Can I change plans?','Yes. Move between plans or cancel with 30 days\' notice.'],['How do I pay?','Monthly by card or bank transfer, invoiced at the start of each month.']];
 
 const $=s=>document.querySelector(s);
-$('#homeServices').innerHTML=svcs.map(s=>`<a class="card tilt" href="#services">${art(s)}<h3>${s.t}${s.sub?'&nbsp;- '+s.sub:''}</h3><p>${s.d}</p></a>`).join('');
+$('#homeServices').innerHTML=svcs.map((s,i)=>`<button type="button" class="card tilt svcbtn" data-i="${i}" aria-haspopup="dialog">${art(s)}<h3>${s.t}</h3><span class="more">View details</span></button>`).join('');
+const dlg=$('#svcDlg');
+const openSvc=i=>{const s=svcs[i];$('#svcDlgBody').innerHTML=`${art(s,'art dart')}<div class="dtext"><h3 id="svcDlgT">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn b1" href="#contact">Book a free call</a><a class="btn b3" href="#services">All services</a></div></div>`;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+$('#homeServices').addEventListener('click',e=>{const b=e.target.closest('.svcbtn');if(b)openSvc(+b.dataset.i)});
+const closeDlg=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
+$('#svcDlgX').addEventListener('click',closeDlg);
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('#svcDlgBody a'))closeDlg()});
 $('#homeSteps').innerHTML=steps.slice(0,3).map(s=>`<div class="step">${art(s)}<h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
 $('#svcList').innerHTML=svcs.map(s=>`<article class="svc">${art(s)}<div><h3>${s.t}${s.sub?'&nbsp;- '+s.sub:''}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
 const mono=t=>{const w=t.replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:t.slice(0,2)).toUpperCase()};
