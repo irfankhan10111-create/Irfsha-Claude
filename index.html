@@ -57,7 +57,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
     <div class="links" id="links">
       <a href="#services">Services</a><a href="#industries">Industries</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
     </div>
-    <a class="btn b1 cta" href="#contact">Book a free call</a>
+    <a class="btn b1 cta" href="#contact">Let's Talk Business</a>
   </nav>
 </header>
 
@@ -78,7 +78,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
     <div class="hero-copy">
       <h1 class="zoomy">Hire a Virtual Assistant for Everyday Life and Business Growth</h1>
       <p class="lede pulse">Your dedicated virtual assistant—aligned with your U.S. time zone and ready to support your business whenever you need us.</p>
-      <div class="row"><a class="btn b1" href="#contact">Book a free call</a><a class="btn b2" href="#services">See services</a></div>
+      <div class="row"><a class="btn b1" href="#contact">Let's Talk Business</a><a class="btn b2" href="#services">See services</a></div>
     </div>
 
   </div>
@@ -252,7 +252,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
   <div class="wrap">
     <h2 class="zoomy">Your Time Is Valuable. Spend It Growing Your Business.</h2>
     <p class="lede">Tell us what's keeping you busy. We'll help you identify what to delegate and create a virtual assistant solution that works for your business.</p>
-    <div class="row"><a class="btn b1" href="#contact">Book a free call</a><a class="btn b2" href="#pricing">View pricing</a></div>
+    <div class="row"><a class="btn b1" href="#contact">Let's Talk Business</a><a class="btn b2" href="#pricing">View pricing</a></div>
   </div>
 </section>
 </div>
@@ -448,7 +448,7 @@ input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var
 <section class="stage band contact" data-shape="globe" data-x="-2.1" data-my="1.6">
   <div class="wrap cgrid">
     <div>
-      <h1>Let's map your first hand-off</h1>
+      <h1>Let's Connect and Talk Business</h1>
       <p class="lede" style="margin-top:18px">Tell us a little about your work. We'll come back with the tasks to start with, a suggested plan and a time for a free 30-minute call.</p>
       <div class="dl">
         <div><b>Email</b><span>hello@irfsha.com</span></div>
@@ -491,7 +491,7 @@ footer ul a{text-decoration:none;display:inline-block;padding:6px 0}footer ul a:
       <div><a class="logo" href="#home"><video class="logov" src="logo-anim.mp4" poster="logo-anim-poster.jpg" width="604" height="216" autoplay muted loop playsinline disablepictureinpicture aria-label="IRFSHA Outsourcing"></video><span class="tagl">YOUR VIRTUAL PARTNER</span></a><p style="margin-top:14px;max-width:34ch">Managed virtual assistants, support and back-office teams for growing businesses.</p></div>
       <div><h3>Services</h3><ul><li><a href="#services">P&amp;C insurance support</a></li><li><a href="#services">Admin &amp; Operations</a></li><li><a href="#services">Customer Support</a></li><li><a href="#services">Bookkeeping &amp; Finance</a></li><li><a href="#services">Digital marketing</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#industries">Industries</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li><a href="#contact">Book a free call</a></li><li><span>hello@irfsha.com</span></li><li><span>+1 (555) 014-2290</span></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="#contact">Let's Talk Business</a></li><li><span>hello@irfsha.com</span></li><li><span>+1 (555) 014-2290</span></li></ul></div>
     </div>
     <div class="fbot"><span>© <span id="yr"></span> IRFSHA Outsourcing</span><span>Privacy · Terms · Refund policy</span></div>
   </div>
@@ -565,7 +565,7 @@ const faq2=[['Are there setup fees?','No setup or recruiting fees. You pay the m
 const $=s=>document.querySelector(s);
 $('#homeServices').innerHTML=svcs.map((s,i)=>`<button type="button" class="card tilt svcbtn" data-i="${i}" aria-haspopup="dialog">${art(s)}<h3>${s.t}</h3><span class="more">View details</span></button>`).join('');
 const dlg=$('#svcDlg');
-const openSvc=i=>{const s=svcs[i];$('#svcDlgBody').innerHTML=`${art(s,'art dart')}<div class="dtext"><h3 id="svcDlgT">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn b1" href="#contact">Book a free call</a><a class="btn b3" href="#services">All services</a></div></div>`;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+const openSvc=i=>{const s=svcs[i];$('#svcDlgBody').innerHTML=`${art(s,'art dart')}<div class="dtext"><h3 id="svcDlgT">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn b1" href="#contact">Let's Talk Business</a><a class="btn b3" href="#services">All services</a></div></div>`;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 $('#homeServices').addEventListener('click',e=>{const b=e.target.closest('.svcbtn');if(b)openSvc(+b.dataset.i)});
 const closeDlg=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
 $('#svcDlgX').addEventListener('click',closeDlg);
