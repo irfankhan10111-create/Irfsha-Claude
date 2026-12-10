@@ -109,6 +109,26 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 </section>
 
 <style>
+.stack{background:#050f20;color:#fff;position:relative;z-index:1;overflow:hidden;padding-inline:0}
+.stack .head{padding-inline:max(5vw,16px);max-width:1240px;margin:0 auto 34px;box-sizing:content-box}
+.stack .lede{color:#b9cbe3}
+.rail{overflow:hidden;margin-bottom:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding:7px 0}
+.rtrack{display:flex;gap:18px;width:max-content;animation:rail 60s linear infinite}
+.rail.rev .rtrack{animation-direction:reverse;animation-duration:70s}
+.rail:hover .rtrack{animation-play-state:paused}
+@keyframes rail{to{transform:translateX(-50%)}}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 10px;border:1.5px solid rgba(255,255,255,.16);border-radius:999px;background:#0b1a30;white-space:nowrap;font:600 17px/1 Sora,Inter,sans-serif;letter-spacing:-.01em}
+.pill i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 13px/1 Inter,sans-serif;font-style:normal;color:#fff}
+.pill i.c0{background:#123d73}.pill i.c1{background:#e63946}.pill i.c2{background:#cfe6ff;color:#0b2a52}.pill i.c3{background:#2b6cb0}
+@media (prefers-reduced-motion:reduce){.rtrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding:0 16px}.rtrack .dup{display:none}}
+@media(max-width:600px){.pill{font-size:15px;padding:8px 18px 8px 8px}.pill i{width:30px;height:30px;font-size:12px}}
+</style>
+<section class="stack band" aria-labelledby="stackT">
+  <div class="head"><h2 id="stackT">The Business Tools Our Assistants Use</h2><p class="lede">Your assistant works inside the software you already run, from day one: across admin, finance, sales, support, marketing and the industry platforms you rely on.</p></div>
+  <div class="rails"></div>
+</section>
+
+<style>
 .spec{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
 @media(max-width:900px){.spec{grid-template-columns:minmax(0,1fr)}}
 .big{display:flex;align-items:baseline;gap:14px;margin:26px 0 8px}.big b{font:700 clamp(56px,7vw,84px)/1 Sora,sans-serif;color:var(--coral);letter-spacing:-.03em}.big span{font-weight:600;max-width:14ch;line-height:1.3}
@@ -257,7 +277,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 <section class="paper band tinted">
   <div class="wrap">
     <div class="head"><h2>Already fluent in your tools</h2><p class="lede">Assistants are trained on the software small and mid-size teams use every day, so there's no learning curve on your time.</p></div>
-    <div class="chips" id="tools"></div>
+    <div class="rails"></div>
   </div>
 </section>
 <section class="stage band close" data-shape="knot" data-x="1.9" data-my="0">
@@ -528,7 +548,10 @@ const vals=[
 {k:'support',t:'Clear communication',d:'Daily updates in your channel, questions asked early, nothing left in limbo.'},
 {k:'health',t:'Data security',d:'NDAs, least-privilege access and secure password managers by default.'},
 {k:'auto',t:'Continuity',d:'Documented processes and trained backups, so work never stops for a sick day.'}];
-const tools=['Google Workspace','Microsoft 365','Slack','HubSpot','Salesforce','QuickBooks','Xero','Shopify','Zendesk','Asana','Notion','Canva','Zapier','WordPress'];
+const toolRows=[
+['Trello','Asana','ClickUp','Monday.com','Notion','Slack','Microsoft Teams','Zoom','Google Workspace','Microsoft 365','Calendly','Dropbox','DocuSign','Zapier','Make'],
+['ChatGPT','Claude','Microsoft Copilot','QuickBooks','Xero','FreshBooks','Gusto','Bill.com','Expensify','Zoho','HubSpot','Salesforce','Pipedrive','Zendesk','Freshdesk','Intercom','RingCentral'],
+['Mailchimp','Canva','Google Ads','Google Analytics','Meta Ads','Hootsuite','WordPress','Figma','Shopify','Amazon Seller Central','WooCommerce','EZLynx','Applied Epic','HawkSoft','AMS360','Clio','MyCase','Follow Up Boss','Dotloop','SimplePractice','athenahealth']];
 const faq1=[['How fast can I start?','Most clients meet their shortlist and start delegating within 48 hours of the first call.'],['Will I work with the same person every day?','Yes. You get one dedicated assistant who learns your business. A trained backup covers leave so work never pauses.'],['How do you keep my data safe?','Every team member signs an NDA, uses a password manager and gets only the access their tasks need. We can sign your own NDA too.'],['What if it isn\'t a good fit?','Tell your success manager. We introduce a replacement at no extra cost and hand over the process notes.']];
 const faq2=[['Are there setup fees?','No setup or recruiting fees. You pay the monthly plan from the first week.'],['What happens to unused hours?','Up to 10% of unused hours roll into the next month on Full-time and Team plans.'],['Can I change plans?','Yes. Move between plans or cancel with 30 days\' notice.'],['How do I pay?','Monthly by card or bank transfer, invoiced at the start of each month.']];
 
@@ -536,7 +559,9 @@ const $=s=>document.querySelector(s);
 $('#homeServices').innerHTML=svcs.map(s=>`<a class="card tilt" href="#services">${art(s)}<h3>${s.t}${s.sub?'&nbsp;- '+s.sub:''}</h3><p>${s.d}</p></a>`).join('');
 $('#homeSteps').innerHTML=steps.slice(0,3).map(s=>`<div class="step">${art(s)}<h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
 $('#svcList').innerHTML=svcs.map(s=>`<article class="svc">${art(s)}<div><h3>${s.t}${s.sub?'&nbsp;- '+s.sub:''}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
-$('#tools').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
+const mono=t=>{const w=t.replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:t.slice(0,2)).toUpperCase()};
+const pills=(r,dup)=>r.map((t,i)=>`<span class="pill${dup?' dup':''}"${dup?' aria-hidden="true"':''}><i class="c${i%4}">${mono(t)}</i>${t}</span>`).join('');
+document.querySelectorAll('.rails').forEach(el=>{el.innerHTML=toolRows.map((r,k)=>`<div class="rail${k%2?' rev':''}"><div class="rtrack">${pills(r)}${pills(r,1)}</div></div>`).join('')});
 $('#indList').innerHTML=inds.map(s=>`<article class="card ind tilt">${art(s)}<h3>${s.t}</h3><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 $('#howSteps').innerHTML=steps.map(s=>`<div class="step">${art(s)}<div><h3 style="font-size:24px">${s.t}</h3><p style="margin-top:8px;font-size:17px">${s.d}</p></div></div>`).join('');
 $('#funnel').innerHTML=[['Every applicant',100],['Pass a skills test',80],['Pass a live interview',62],['Complete a paid trial task',46],['Join a client team',32]].map(([t,w])=>`<div><span style="width:${w}%;min-width:min(100%,15em)">${t}</span></div>`).join('');
