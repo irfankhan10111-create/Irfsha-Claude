@@ -491,9 +491,14 @@ input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var
 .bart .hero{aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin:22px 0 28px;background:var(--tint)}.bart .hero img{width:100%;height:100%;object-fit:cover;display:block}
 .prose{font-size:18px;line-height:1.75}.prose>*{margin:0 0 1.1em}.prose h2{font-size:28px;margin-top:1.6em}.prose h3{font-size:22px;margin-top:1.4em}
 .prose a{color:var(--prus);text-decoration-thickness:2px;text-underline-offset:3px}.prose blockquote{border-left:4px solid var(--coral);padding:4px 0 4px 18px;color:var(--mut);font-style:italic}
-.prose .qa,.prose .kt{background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--coral);border-radius:14px;padding:18px 22px}.prose .qa b{display:block;color:var(--coral);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.prose .qa p{margin:0}.prose .kt h2{margin-top:0;font-size:22px}.prose .kt ul{margin:0}
+.bart .qa,.prose .kt{background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--coral);border-radius:14px;padding:18px 22px}.bart .qa b{display:block;color:var(--coral);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.bart .qa p{margin:0}.prose .kt h2{margin-top:0;font-size:22px}.prose .kt ul{margin:0}
 .pfaq details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 10px}.pfaq summary{cursor:pointer;font-weight:600}.pfaq p{margin:10px 0 0;color:var(--mut)}
 .abox{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:20px;margin:36px 0 0}.abox .av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font-weight:700}.abox small{display:block;color:var(--mut);margin:2px 0 6px}.abox p{margin:0;color:var(--mut);font-size:15px}
+.bart .qa{margin:0 0 22px}.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 8px;padding:0;margin:0 0 14px;font-size:14px;color:var(--mut)}.crumbs li+li::before{content:"\203A";margin-right:8px;color:var(--mut)}.crumbs a{color:var(--coral);font-weight:600;text-decoration:none}.crumbs [aria-current]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46ch}
+.toc details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 28px}.toc summary{cursor:pointer;font-weight:700}.toc ol{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--coral)}
+.rel{margin-top:40px}.rel:empty{display:none}.rel h2{font-size:26px;margin:0 0 16px}.rel .bgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.rel .post .cov{aspect-ratio:16/9}.rel .post p{display:none}
+.prose h2[id],.prose [id]{scroll-margin-top:96px}
+@media(min-width:1180px){.bart.hastoc{max-width:1060px;display:grid;grid-template-columns:240px minmax(0,760px);column-gap:56px}.bart.hastoc>*{grid-column:2}.bart.hastoc>.toc{grid-column:1;grid-row:1/span 30;align-self:start;position:sticky;top:100px}.bart.hastoc>.toc details{margin:0}}
 .prose img{max-width:100%;border-radius:14px}.prose ul,.prose ol{padding-left:1.3em}.prose li{margin:.3em 0}.prose code{background:var(--tint);padding:2px 6px;border-radius:6px;font-size:.9em}
 #blogPost{padding-top:clamp(110px,12vw,150px)}.artcta{margin-top:40px;padding:26px;border-radius:20px;background:var(--tint);display:grid;gap:12px;justify-items:start}
 </style>
@@ -726,14 +731,20 @@ const Blog=(()=>{
   const date=d=>{if(!d)return'';const t=Date.parse(d);return isNaN(t)?String(d):new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
   const when=p=>Date.parse(p.publishedAt)||Date.parse(p._createdAt)||0;
   const rt=p=>p.readingTime?String(p.readingTime):Math.max(1,Math.round((p.chars||0)/1000))+' min read';
-  const F=`title,"slug":slug.current,excerpt,publishedAt,_createdAt,readingTime,"cover":mainImage.asset->url,"alt":mainImage.alt,"author":coalesce(author->name,author.name),"cats":coalesce(categories[]->title,select(defined(category)=>[category],[])),"chars":length(pt::text(body))`;
+  const F=`title,"slug":slug.current,excerpt,publishedAt,_createdAt,readingTime,"cover":mainImage.asset->url,"alt":mainImage.alt,"author":coalesce(author->name,author.name),"cats":coalesce(categories[]->title,select(defined(category)=>[category],[])),"chars":length(pt::text(body)),noindex`;
   const LIST=`*[_type=="post" && defined(slug.current) && !(_id in path("drafts.**"))][0...100]{${F}}`;
-  const ONE=`*[_type=="post" && slug.current==$slug && !(_id in path("drafts.**"))][0]{${F},updatedAt,quickAnswer,keyTakeaways,faqs,content,"role":author.role,"bio":author.bio,body[]{...,_type=="image"=>{...,"url":asset->url}}}`;
+  const ONE=`*[_type=="post" && slug.current==$slug && !(_id in path("drafts.**"))][0]{${F},_updatedAt,updatedAt,quickAnswer,keyTakeaways,faqs,content,seoTitle,metaDescription,canonicalUrl,schemaType,ctaHeading,ctaText,"og":coalesce(ogImage.asset->url,mainImage.asset->url),"role":coalesce(author->role,author.role),"bio":coalesce(author->bio,author.bio),"sameAs":author->sameAs,"catRefs":categories[]._ref,"related":relatedPosts[]->{${F}},body[]{...,_type=="image"=>{...,"url":asset->url}}}`;
   const q=async(query,params={})=>{
     if(!SANITY.projectId)throw new Error('notconfigured');
     const u=new URL(`https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}`);
     u.searchParams.set('query',query);for(const[k,v]of Object.entries(params))u.searchParams.set('$'+k,JSON.stringify(v));
     const r=await fetch(u);if(!r.ok)throw new Error('http '+r.status);return (await r.json()).result};
+  const H0={title:null,desc:$('meta[name="description"]').content,robots:$('meta[name="robots"]').content};
+  const setMeta=(sel,attr,val)=>{let m=document.head.querySelector(sel);if(!m){m=document.createElement(sel.startsWith('link')?'link':'meta');const[,k,v]=sel.match(/\[(\w+)="([^"]+)"\]/);m.setAttribute(k,v);document.head.appendChild(m)}m.setAttribute(attr,val)};
+  const clearSeo=()=>{setMeta('meta[name="description"]','content',H0.desc);setMeta('meta[name="robots"]','content',H0.robots);document.head.querySelector('link[rel="canonical"][data-blog]')?.remove();$('#ldblog')?.remove()};
+  const ld=o=>{$('#ldblog')?.remove();const sc=document.createElement('script');sc.type='application/ld+json';sc.id='ldblog';sc.textContent=JSON.stringify(o).replace(/</g,'\\u003c');document.head.appendChild(sc)};
+  const iso=d=>{const t=Date.parse(d);return isNaN(t)?undefined:new Date(t).toISOString().slice(0,10)};
+  const slugify=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'section';
   let posts=null,cat='All',term='';
   const leaf=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#cfe6ff" stroke-width="3"/><ellipse cx="32" cy="32" rx="36" ry="13" fill="none" stroke="#e63946" stroke-width="3" transform="rotate(-25 32 32)"/></svg>`;
   const card=p=>`<a class="post" href="#post-${esc(p.slug)}"><div class="cov">${img(p.cover,720)?`<img src="${img(p.cover,720)}" alt="${esc(p.alt||p.title)}" loading="lazy" decoding="async" width="720" height="450">`:leaf}</div><div class="meta">${(p.cats||[]).slice(0,1).map(c=>`<span class="cat">${esc(c)}</span>`).join('')}<span>${esc(date(p.publishedAt))}</span><span>${esc(rt(p))}</span></div><h3>${esc(p.title)}</h3>${p.excerpt?`<p>${esc(p.excerpt)}</p>`:''}</a>`;
@@ -743,16 +754,18 @@ const Blog=(()=>{
     f.innerHTML=(cats.length>2?cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'')+`<input class="bsearch" type="search" id="bq" placeholder="Search articles" aria-label="Search articles" value="${esc(term)}">`;
     const list=posts.filter(p=>(cat==='All'||(p.cats||[]).includes(cat))&&(!term||(p.title+' '+(p.excerpt||'')).toLowerCase().includes(term.toLowerCase())));
     g.innerHTML=posts.length?(list.length?list.map(card).join(''):state('No articles match','Try another category or search word.')):state('First articles coming soon','We are preparing guides on delegation, virtual assistants and insurance agency operations. Check back shortly.')};
-  const loadList=async()=>{if(posts){renderList();return}
+  const listLd=()=>{const base=location.href.split('#')[0];ld({'@context':'https://schema.org','@type':'Blog',name:'IRFSHA Outsourcing Blog',url:base+'#blog',publisher:{'@type':'Organization',name:'IRFSHA Outsourcing'},blogPost:posts.filter(p=>!p.noindex).slice(0,20).map(p=>({'@type':'BlogPosting',headline:p.title,url:base+'#post-'+p.slug,datePublished:iso(p.publishedAt)}))})};
+  const loadList=async()=>{clearSeo();if(posts){renderList();listLd();return}
     $('#bgrid').innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
-    try{posts=((await q(LIST))||[]).sort((a,b)=>when(b)-when(a));renderList()}catch(e){$('#bfil').innerHTML='';$('#bgrid').innerHTML=e.message==='notconfigured'?state('Blog is being set up','Articles will appear here as soon as our publishing system is connected.'):state('Articles could not load','Please refresh the page in a moment. If you are viewing a preview, articles load on the live website.')}};
+    try{posts=((await q(LIST))||[]).sort((a,b)=>when(b)-when(a));renderList();listLd()}catch(e){$('#bfil').innerHTML='';$('#bgrid').innerHTML=e.message==='notconfigured'?state('Blog is being set up','Articles will appear here as soon as our publishing system is connected.'):state('Articles could not load','Please refresh the page in a moment. If you are viewing a preview, articles load on the live website.')}};
   const marks=(sp,defs)=>{let t=esc(sp.text);for(const m of sp.marks||[]){if(m==='strong')t=`<strong>${t}</strong>`;else if(m==='em')t=`<em>${t}</em>`;else if(m==='code')t=`<code>${t}</code>`;else if(m==='underline')t=`<u>${t}</u>`;else{const d=(defs||[]).find(x=>x._key===m);if(d&&d._type==='link'&&/^(https?:|mailto:|#)/.test(d.href||''))t=`<a href="${esc(d.href)}"${/^https?:/.test(d.href)?' target="_blank" rel="noopener"':''}>${t}</a>`}}return t};
+  let toc=[],used={};const uid=t=>{let b='s-'+slugify(t),k=b,n=2;while(used[k])k=b+'-'+n++;used[k]=1;return k};
   const pt=blocks=>{let h='',list=null;const close=()=>{if(list){h+=`</${list}>`;list=null}};
     for(const b of blocks||[]){
       if(b._type==='image'){close();const u=img(b.url,1400);if(u)h+=`<figure><img src="${u}" alt="${esc(b.alt||'')}" loading="lazy">${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:''}</figure>`;continue}
       if(b._type!=='block')continue;const inner=(b.children||[]).map(c=>marks(c,b.markDefs)).join('');
       if(b.listItem){const tag=b.listItem==='number'?'ol':'ul';if(list!==tag){close();h+=`<${tag}>`;list=tag}h+=`<li>${inner}</li>`;continue}
-      close();const st={h2:'h2',h3:'h3',h4:'h4',blockquote:'blockquote'}[b.style]||'p';h+=`<${st}>${inner}</${st}>`}
+      close();const st={h2:'h2',h3:'h3',h4:'h4',blockquote:'blockquote'}[b.style]||'p';if(st==='h2'){const t=(b.children||[]).map(c=>c.text||'').join(''),id=uid(t);toc.push([id,t]);h+=`<h2 id="${id}">${inner}</h2>`}else h+=`<${st}>${inner}</${st}>`}
     close();return h};
   const loadPost=async slug=>{const el=$('#bpost');
     if(!okSlug(slug)){el.innerHTML=state('Article not found','This link may be out of date.');return}
@@ -764,22 +777,43 @@ const Blog=(()=>{
       const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
       const intro=p.content&&p.content.intro&&p.content.intro!==p.excerpt?`<p>${esc(p.content.intro)}</p>`:'';
       const qa=p.quickAnswer?`<aside class="qa"><b>Quick answer</b><p>${esc(p.quickAnswer)}</p></aside>`:'';
-      const sh=secs.map(x=>`${x.title?`<h2>${esc(x.title)}</h2>`:''}${x.body&&x.body!==p.quickAnswer?`<p>${esc(x.body)}</p>`:''}${x.bullets&&x.bullets.length&&JSON.stringify(x.bullets)!==tkj?`<ul>${li(x.bullets)}</ul>`:''}`).join('');
+      toc=[];used={};const sh=secs.map(x=>{let hd='';if(x.title){const id=uid(x.title);toc.push([id,x.title]);hd=`<h2 id="${id}">${esc(x.title)}</h2>`}return `${hd}${x.body&&x.body!==p.quickAnswer?`<p>${esc(x.body)}</p>`:''}${x.bullets&&x.bullets.length&&JSON.stringify(x.bullets)!==tkj?`<ul>${li(x.bullets)}</ul>`:''}`}).join('');
       const kt=tk.length?`<div class="kt"><h2>Key takeaways</h2><ul>${li(tk)}</ul></div>`:'';
       const fq=(p.faqs||[]).filter(f=>f&&f.question).map(f=>`<details><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join('');
       const ini=String(p.author||'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
       const ab=p.author&&(p.role||p.bio)?`<div class="abox"><span class="av">${esc(ini)}</span><div><b>${esc(p.author)}</b>${p.role?`<small>${esc(p.role)}</small>`:''}${p.bio?`<p>${esc(p.bio)}</p>`:''}</div></div>`:'';
-      el.innerHTML=`<a class="back" href="#blog">← All articles</a><div class="meta">${(p.cats||[]).map(c=>`<span class="cat" style="color:var(--coral);font-weight:600">${esc(c)}</span>`).join('')}<span>${esc(date(p.publishedAt))}</span><span>${esc(rt(p))}</span>${p.author?`<span>By ${esc(p.author)}</span>`:''}${p.updatedAt?`<span>Updated ${esc(date(p.updatedAt))}</span>`:''}</div><h1>${esc(p.title)}</h1>${p.excerpt?`<p class="lede">${esc(p.excerpt)}</p>`:''}${img(p.cover,1600)?`<div class="hero"><img src="${img(p.cover,1600)}" alt="${esc(p.alt||p.title)}"></div>`:''}<div class="prose">${qa}${intro}${sh}${pt(p.body)}${kt}${fq?`<h2>Frequently asked questions</h2><div class="pfaq">${fq}</div>`:''}</div>${ab}<div class="artcta"><h3>Ready to hand off the busywork?</h3><p style="color:var(--mut)">Tell us what's keeping you busy and we'll map what to delegate first.</p><a class="btn b1" href="#contact">Let's Talk Business</a></div>`}
+      const bodyH=pt(p.body);if(kt)toc.push(['s-key-takeaways','Key takeaways']);if(fq)toc.push(['s-faq','Frequently asked questions']);
+      const tocH=toc.length>2?`<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol>${toc.map(([id,t])=>`<li><a href="#${id}" data-toc="${id}">${esc(t)}</a></li>`).join('')}</ol></details></nav>`:'';
+      const crumbs=`<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#blog">Blog</a></li><li aria-current="page">${esc(p.title)}</li></ol></nav>`;
+      el.classList.toggle('hastoc',!!tocH);
+      el.innerHTML=`${crumbs}<div class="meta">${(p.cats||[]).map(c=>`<span class="cat" style="color:var(--coral);font-weight:600">${esc(c)}</span>`).join('')}${p.author?`<span>By ${esc(p.author)}</span>`:''}<span>${p.updatedAt?'Updated '+esc(date(p.updatedAt)):esc(date(p.publishedAt))}</span><span>${esc(rt(p))}</span></div><h1>${esc(p.title)}</h1>${p.excerpt?`<p class="lede">${esc(p.excerpt)}</p>`:''}${img(p.cover,1600)?`<div class="hero"><img src="${img(p.cover,1600)}" alt="${esc(p.alt||p.title)}"></div>`:''}${qa}${tocH}<div class="prose">${intro}${sh}${bodyH}${kt.replace('<div class="kt">','<div class="kt" id="s-key-takeaways">')}${fq?`<h2 id="s-faq">Frequently asked questions</h2><div class="pfaq">${fq}</div>`:''}</div>${ab}<div class="rel" id="brel"></div><div class="artcta"><h3>${esc(p.ctaHeading||'Ready to hand off the busywork?')}</h3><p style="color:var(--mut)">${esc(p.ctaText||"Tell us what's keeping you busy and we'll map what to delegate first.")}</p><a class="btn b1" href="#contact">Let's Talk Business</a></div>`;
+      document.title=(p.seoTitle||p.title+' | IRFSHA Outsourcing Blog');
+      const desc=p.metaDescription||p.excerpt||p.quickAnswer;if(desc)setMeta('meta[name="description"]','content',desc);
+      setMeta('meta[name="robots"]','content',p.noindex?'noindex, follow':H0.robots);
+      document.head.querySelector('link[rel="canonical"][data-blog]')?.remove();if(/^https:\/\//.test(p.canonicalUrl||'')){const l=document.createElement('link');l.rel='canonical';l.href=p.canonicalUrl;l.dataset.blog='1';document.head.appendChild(l)}
+      const base=location.href.split('#')[0],url=p.canonicalUrl||base+'#post-'+p.slug,auth=p.author?{'@type':'Person',name:p.author,...(p.role?{jobTitle:p.role}:{}),...((p.sameAs||[]).length?{sameAs:p.sameAs}:{})}:undefined;
+      const graph=[{'@type':p.schemaType==='Article'?'Article':'BlogPosting',headline:p.title,description:desc,url,mainEntityOfPage:url,datePublished:iso(p.publishedAt)||iso(p._createdAt),dateModified:iso(p.updatedAt)||iso(p._updatedAt),author:auth,publisher:{'@type':'Organization',name:'IRFSHA Outsourcing',logo:{'@type':'ImageObject',url:base+'logo-gemini.png'}},image:safeUrl(p.og)?img(p.og,1200):base+'og-image.jpg',articleSection:(p.cats||[])[0],keywords:undefined},
+        {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:base},{'@type':'ListItem',position:2,name:'Blog',item:base+'#blog'},{'@type':'ListItem',position:3,name:p.title,item:url}]}];
+      const fqs=(p.faqs||[]).filter(f=>f&&f.question&&f.answer);if(fqs.length)graph.push({'@type':'FAQPage',mainEntity:fqs.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))});
+      if(!p.noindex)ld({'@context':'https://schema.org','@graph':graph});else $('#ldblog')?.remove();
+      related(p)}
     catch(e){el.innerHTML='<a class="back" href="#blog">← All articles</a>'+state('Article could not load','Please refresh the page in a moment.')}};
+  const related=async p=>{let r=(p.related||[]).filter(x=>x&&x.slug);
+    if(r.length<3){try{if(!posts)posts=((await q(LIST))||[]).sort((a,b)=>when(b)-when(a))}catch(e){}
+      const pool=(posts||[]).filter(x=>x.slug!==p.slug&&!r.some(y=>y.slug===x.slug));
+      const same=pool.filter(x=>(x.cats||[]).some(c=>(p.cats||[]).includes(c)));r=[...r,...same,...pool.filter(x=>!same.includes(x))].slice(0,3)}
+    const el=$('#brel');if(el&&r.length)el.innerHTML=`<h2>Keep reading</h2><div class="bgrid">${r.map(card).join('')}</div>`};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-toc]');if(a){e.preventDefault();document.getElementById(a.dataset.toc)?.scrollIntoView({behavior:RMb?'auto':'smooth',block:'start'})}});
+  const RMb=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('click',e=>{const b=e.target.closest('#bfil button');if(b){cat=b.dataset.c;renderList()}});
   document.addEventListener('input',e=>{if(e.target.id==='bq'){term=e.target.value;const pos=e.target.selectionStart;renderList();const n=$('#bq');n.focus();n.setSelectionRange(pos,pos)}});
-  return{route(slug){const one=!!slug;$('#blogHero').hidden=one;$('#blogList').hidden=one;$('#blogPost').hidden=!one;one?loadPost(slug):loadList()}};
+  return{leave:clearSeo,route(slug){const one=!!slug;$('#blogHero').hidden=one;$('#blogList').hidden=one;$('#blogPost').hidden=!one;one?loadPost(slug):loadList()}};
 })();
 const routes=['home','services','industries','how-it-works','pricing','about','blog','contact'],pages=[...document.querySelectorAll('.page')];
 const links=$('#links'),mb=$('#menuBtn');let cur='home';
 mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 const TITLES={home:'IRFSHA Outsourcing | U.S. Virtual Assistants & P&C Insurance Support',services:'Virtual Assistant Services | IRFSHA Outsourcing',industries:'Industries We Support | IRFSHA Outsourcing','how-it-works':'How It Works | IRFSHA Outsourcing',pricing:'Virtual Assistant Pricing from $9/hour | IRFSHA Outsourcing',about:'About IRFSHA Outsourcing',blog:'Blog | Virtual Assistant & Insurance Agency Insights | IRFSHA Outsourcing',contact:"Contact IRFSHA Outsourcing | Let's Talk Business"};
-const show=()=>{let r=location.hash.slice(1),slug=null;if(r.startsWith('post-')){slug=r.slice(5);r='blog'}if(!routes.includes(r))r='home';cur=r;document.title=TITLES[r];pages.forEach(p=>p.hidden=p.dataset.route!==r);if(r==='blog')Blog.route(slug);
+const show=()=>{let r=location.hash.slice(1),slug=null;if(r.startsWith('post-')){slug=r.slice(5);r='blog'}if(!routes.includes(r))r='home';cur=r;document.title=TITLES[r];pages.forEach(p=>p.hidden=p.dataset.route!==r);if(r==='blog')Blog.route(slug);else Blog.leave();
 links.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+r||(r==='blog'&&a.getAttribute('href')==='#blog')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 links.classList.remove('open');mb.setAttribute('aria-expanded','false');window.scrollTo(0,0);onScroll()};
 
