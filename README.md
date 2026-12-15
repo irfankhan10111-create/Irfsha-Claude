@@ -11,13 +11,19 @@ Single-page website with a 3D scroll animation (Three.js), built for IRFSHA Outs
 - `icon-gemini.png` - globe icon, used as the browser tab icon
 - `img/` - section photos
 
+- `build/build.mjs` - makes the blog pages from Sanity; `build/blog.css` - their styles
+
+## Blog
+Articles are written in Sanity (project `bwjazvez`). On every deploy Vercel runs `build/build.mjs`, which creates
+`/blog`, one page per published article at `/blog/<slug>`, `sitemap.xml` and `robots.txt`.
+The header, footer and base styles are copied from `index.html`, so edit them there.
+If Sanity cannot be reached the build stops and the last good version stays online.
+
+**Changing the domain:** edit the `SITE` line at the top of `build/build.mjs`, or set `SITE_URL` in Vercel.
+
 ## Run locally
-Open `index.html` in a browser, or serve the folder:
-
-    python3 -m http.server 8000
-
-## Publish with GitHub Pages
-Settings -> Pages -> Deploy from branch -> `main` / root.
+    node build/build.mjs
+    npx serve dist
 
 ## Before launch
 Prices, policies, contact details and the About story are samples. Replace them in `index.html`.
