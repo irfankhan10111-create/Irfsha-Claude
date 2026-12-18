@@ -87,7 +87,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 <style>
 .hero{min-height:100svh;display:grid;align-content:end;padding-top:120px}
 .hero .wrap{width:100%}
-.hero-copy{max-width:600px;display:grid;gap:22px}.hero-copy h1{font-size:clamp(30px,7.6vw,40px);line-height:1.1;margin:0}.hero-copy h1 .hk{display:table;font-size:13px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:#ff5a66;font-weight:700;margin-bottom:14px;padding:6px 12px;background:rgba(6,26,51,.78);border:1px solid rgba(230,57,70,.5);border-radius:999px;backdrop-filter:blur(4px)}.hero-copy h1 .hl{display:block}.stage .lede.pulse{color:#fff;font-weight:500;transform-origin:left center;animation:zoom 3.2s ease-in-out infinite}@keyframes zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}@keyframes zoomS{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}@media(max-width:600px){.stage .lede.pulse{animation-name:zoomS}}.zoomy{transform-origin:left center;animation:zoom 3.2s ease-in-out infinite;will-change:transform}@media(max-width:600px){.zoomy{animation-name:zoomS}}.oneline.zoomy,.zoomy.zs{animation-name:zoomS}
+.hero-copy{max-width:600px;display:grid;gap:22px}.hero .hero-copy{position:relative;isolation:isolate}.hero .hero-copy h1,.hero .hero-copy .lede{text-shadow:0 2px 16px rgba(3,12,26,.85)}@media(max-width:760px){.hero .hero-copy::before{content:"";position:absolute;inset:-18px -14px;z-index:-1;border-radius:22px;background:rgba(6,26,51,.66);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:0 0 36px 14px rgba(6,26,51,.45)}}.hero-copy h1{font-size:clamp(30px,7.6vw,40px);line-height:1.1;margin:0}.hero-copy h1 .hk{display:table;font-size:13px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:#ff5a66;font-weight:700;margin-bottom:14px;padding:6px 12px;background:rgba(6,26,51,.78);border:1px solid rgba(230,57,70,.5);border-radius:999px;backdrop-filter:blur(4px)}.hero-copy h1 .hl{display:block}.stage .lede.pulse{color:#fff;font-weight:500;transform-origin:left center;animation:zoom 3.2s ease-in-out infinite}@keyframes zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}@keyframes zoomS{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}@media(max-width:600px){.stage .lede.pulse{animation-name:zoomS}}.zoomy{transform-origin:left center;animation:zoom 3.2s ease-in-out infinite;will-change:transform}@media(max-width:600px){.zoomy{animation-name:zoomS}}.oneline.zoomy,.zoomy.zs{animation-name:zoomS}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .promises{display:grid;border-top:1px solid rgba(255,255,255,.16)}
 .promises div{padding:18px 18px 4px 0}.promises b{display:block;font:600 22px Sora,sans-serif;color:#fff}.promises span{color:#b9cbe3;font-size:15px}
@@ -733,7 +733,7 @@ let mx=0,my=0,wG=1,gx=1.75,gy=0,gs=1;addEventListener('pointermove',e=>{mx=e.cli
 const clock=new THREE.Clock(),P=geo.attributes.position.array;
 const frame=()=>{const t=clock.getElapsedTime(),T=S[shape]||S.globe,k=RM?1:.05,mobi=innerWidth<760;
 for(let i=0;i<P.length;i++)P[i]+=(T[i]-P[i])*k;geo.attributes.position.needsUpdate=true;
-const tx=mobi?0:sx,ty=mobi?smy:0,ts=mobi?.78:1;gx+=(tx-gx)*.05;gy+=(ty-gy)*.05;gs+=(ts-gs)*.05;
+const tx=mobi?0:sx,ty=mobi?smy*1.08:0,ts=mobi?.6:1;gx+=(tx-gx)*.05;gy+=(ty-gy)*.05;gs+=(ts-gs)*.05;
 grp.position.set(gx,gy,0);grp.scale.setScalar(gs);
 grp.rotation.y=(RM?0:t*.07)+scrollY*.0011+mx*.3;grp.rotation.x=my*.18+(shape==='globe'?.18:0);
 wG+=((shape==='globe'?1:0)-wG)*.06;arcs.visible=wG>.02;
