@@ -36,3 +36,7 @@ input.bsearch{font:400 16px Inter,sans-serif;min-height:44px;padding:0 16px;bord
 .prose figure{margin:0 0 1.1em}.prose figcaption{font-size:14px;color:var(--mut)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-color-scheme:dark){.prose a{color:var(--ice)}}
+
+.prose .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin:0 0 1.4em}.prose .tbl:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.prose table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;line-height:1.5}.prose caption{text-align:left;padding:12px 16px 0;font-weight:600}
+.prose th,.prose td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}.prose thead th{border-top:0;background:var(--tint);font-weight:700;color:var(--ink);white-space:nowrap}.prose tbody th{font-weight:600;color:var(--ink)}.prose tbody tr:nth-child(even){background:color-mix(in srgb,var(--tint) 45%,transparent)}

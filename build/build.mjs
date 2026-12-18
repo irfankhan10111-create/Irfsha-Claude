@@ -37,7 +37,7 @@ const QUERY = `*[_type=="post" && defined(slug.current) && !(_id in path("drafts
   "cover":mainImage.asset->url,"alt":mainImage.alt,"og":coalesce(ogImage.asset->url,mainImage.asset->url),
   "author":coalesce(author->name,author.name),"role":coalesce(author->role,author.role),"bio":coalesce(author->bio,author.bio),"sameAs":author->sameAs,
   "cats":coalesce(categories[]->title,select(defined(category)=>[category],[])),"chars":length(pt::text(body)),
-  noindex,quickAnswer,keyTakeaways,faqs,content,seoTitle,metaDescription,canonicalUrl,schemaType,ctaHeading,ctaText,
+  noindex,quickAnswer,keyTakeaways,faqs,content,seoTitle,metaDescription,canonicalUrl,schemaType,ctaHeading,ctaText,alternativeHeadline,primaryKeyword,secondaryKeywords,
   "related":relatedPosts[]->slug.current,body[]{...,_type=="image"=>{...,"url":asset->url}}}`;
 
 async function fetchPosts() {
@@ -91,7 +91,14 @@ function richText(blocks, heading) {
       continue;
     }
     closeTo(0);
-    if (b._type === 'image') {
+    if (b._type === 'table') {
+      // First row is the header row; wide tables scroll sideways on phones
+      const rows = (b.rows || []).map(x => (x?.cells || []).map(c => esc(c)));
+      if (rows.length) {
+        const [head, ...rest] = rows;
+        h += `<div class="tbl" role="region" aria-label="${esc(b.caption || 'Table')}" tabindex="0"><table>${b.caption ? `<caption>${esc(b.caption)}</caption>` : ''}<thead><tr>${head.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rest.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }
+    } else if (b._type === 'image') {
       const u = img(b.url, 'w=1400');
       if (u) h += `<figure><img src="${esc(u)}" alt="${esc(b.alt)}" loading="lazy" decoding="async">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
     } else if (b._type === 'block' && inner.trim()) {
@@ -219,7 +226,7 @@ ${related.length ? `<div class="rel"><h2>Keep reading</h2><div class="bgrid">${r
 
   const published = iso(p.publishedAt) || iso(p._createdAt), image = img(p.og, 'w=1200&h=630');
   const graph = [
-    { '@type': p.schemaType === 'Article' ? 'Article' : 'BlogPosting', headline: p.title, description: desc, url: canonical, mainEntityOfPage: canonical, datePublished: published, dateModified: modified(p), inLanguage: 'en-US',
+    { '@type': p.schemaType === 'Article' ? 'Article' : 'BlogPosting', headline: p.title, alternativeHeadline: p.alternativeHeadline || undefined, description: desc, keywords: [p.primaryKeyword, ...(p.secondaryKeywords || [])].filter(Boolean).join(', ') || undefined, url: canonical, mainEntityOfPage: canonical, datePublished: published, dateModified: modified(p), inLanguage: 'en-US',
       author: p.author ? { '@type': 'Person', name: p.author, jobTitle: p.role || undefined, sameAs: p.sameAs?.length ? p.sameAs : undefined } : org,
       publisher: org, image: image || `${SITE}/og-image.jpg`, articleSection: p.cats?.[0] },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${SITE}/`], ['Blog', `${SITE}/blog`], [p.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
