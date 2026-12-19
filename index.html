@@ -114,7 +114,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 .card:hover{box-shadow:0 18px 40px -22px rgba(11,79,138,.55)}
 .card p{color:var(--mut);font-size:15px}
 .svcbtn{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
-.head .hsub{grid-column:1/-1;margin:-8px 0 0;max-width:1240px;text-wrap:balance;color:var(--mut);font-size:var(--fs-lede);line-height:1.6}.svcbtn .cd{margin:6px 0 14px;color:var(--mut);font-size:15px;line-height:1.5}.svcbtn .more{display:inline-flex;align-items:center;gap:6px;color:var(--coral);font-weight:600;font-size:15px}.svcbtn .more::after{content:"→";transition:transform .2s}.svcbtn:hover .more::after{transform:translateX(4px)}
+.head .hsub{grid-column:1/-1;margin:-8px 0 0;max-width:1240px;text-wrap:balance;color:var(--mut);font-size:var(--fs-lede);line-height:1.6}.svcbtn .cd{margin:6px 0 14px;color:var(--mut);font-size:15px;line-height:1.5}.svcbtn .more{margin-top:2px;display:inline-flex;align-items:center;gap:6px;color:var(--coral);font-weight:600;font-size:15px}.svcbtn .more::after{content:"→";transition:transform .2s}.svcbtn:hover .more::after{transform:translateX(4px)}
 .svcbtn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 #svcDlg{border:0;padding:0;border-radius:24px;max-width:min(880px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
 #svcDlg::backdrop{background:rgba(4,14,30,.66);backdrop-filter:blur(4px)}
@@ -638,7 +638,7 @@ const faq2=[['Are there setup fees?','No setup or recruiting fees. You pay the m
 
 const $=s=>document.querySelector(s);
 const VB='<button type="button" class="vmute" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.2 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>';
-$('#homeServices').innerHTML=svcs.map((s,i)=>{const c=`<button type="button" class="card tilt svcbtn" data-i="${i}" aria-haspopup="dialog">${art(s)}<h3>${s.t}</h3><p class="cd">${s.d}</p><span class="more">View details</span></button>`;return s.vid?`<div class="vwrap">${c}${VB}</div>`:c}).join('');
+$('#homeServices').innerHTML=svcs.map((s,i)=>{const c=`<button type="button" class="card tilt svcbtn" data-i="${i}" aria-haspopup="dialog">${art(s)}<h3>${s.t}</h3><span class="more">View details</span></button>`;return s.vid?`<div class="vwrap">${c}${VB}</div>`:c}).join('');
 const dlg=$('#svcDlg');
 const openSvc=i=>{const s=svcs[i];$('#svcDlgBody').innerHTML=`${art(s,'art dart')}<div class="dtext"><h3 id="svcDlgT">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn b1" href="#contact">Let's Talk Business</a><a class="btn b3" href="#services">All services</a></div></div>`;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 $('#homeServices').addEventListener('click',e=>{const b=e.target.closest('.svcbtn');if(b)openSvc(+b.dataset.i)});
