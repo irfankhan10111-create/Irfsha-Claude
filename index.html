@@ -213,7 +213,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 .legend div{display:flex;gap:12px;align-items:baseline}.tz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}.tz div{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;background:rgba(255,255,255,.04)}.tz b{display:block;font:600 20px Sora,sans-serif;white-space:nowrap}.tz small{display:block;color:#b9cbe3;font-size:13px}.tz em{font-style:normal;font-size:13px;font-weight:600}.tz .on{color:#7ee2a8}.tz .off{color:#9fb6d3}@media(max-width:520px){.tz{grid-template-columns:repeat(2,minmax(0,1fr))}}.legend i{flex:none;width:14px;height:14px;border-radius:4px;transform:translateY(2px)}
 @media(max-width:760px){.relay{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="stage band" data-shape="blocks" data-x="0" data-my="0">
+<section class="stage band" data-shape="blocks" data-x="2.05" data-my="0">
   <div class="wrap relay">
     <div>
       <h2 class="zoomy">Your business hours are our business hours.</h2>
@@ -548,6 +548,17 @@ footer ul a{text-decoration:none;display:inline-block;padding:6px 0}footer ul a:
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style id="tguard">
+/* Text guard: frosted veil between the 3D particles and any text that sits over them */
+.hero .hero-copy,.phero .wrap,.close .wrap,.stage .relay>div:first-child,.contact .cgrid>div:first-child{position:relative;isolation:isolate}
+.hero .hero-copy::after{display:none}
+.hero .hero-copy::before,.phero .wrap::before,.close .wrap::before,.stage .relay>div:first-child::before,.contact .cgrid>div:first-child::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-44px -56px;border-radius:40px;background:rgba(6,26,51,.58);-webkit-backdrop-filter:blur(12px) saturate(.8);backdrop-filter:blur(12px) saturate(.8);box-shadow:none;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent),linear-gradient(180deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent),linear-gradient(180deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-composite:intersect}
+@media(min-width:761px){.phero .wrap::before{right:auto;width:min(calc(100% + 112px),880px)}.hero .hero-copy::before{right:auto;width:min(calc(100% + 112px),1000px)}}
+.close .wrap h2,.close .wrap .lede,.stage .relay>div:first-child h2,.stage .relay>div:first-child .lede,.stage .relay .legend{text-shadow:0 2px 16px rgba(3,12,26,.85)}
+@media(max-width:760px){.hero .hero-copy::before,.phero .wrap::before,.close .wrap::before,.stage .relay>div:first-child::before,.contact .cgrid>div:first-child::before{inset:-22px -16px;border-radius:24px;background:rgba(6,26,51,.7);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:none;mask-image:none;box-shadow:0 0 36px 14px rgba(6,26,51,.45)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero .hero-copy::before,.phero .wrap::before,.close .wrap::before,.stage .relay>div:first-child::before,.contact .cgrid>div:first-child::before{background:rgba(6,26,51,.86)}}
+</style>
 <script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-rv');
 {
