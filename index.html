@@ -35,7 +35,7 @@
    COLOUR deep prussian night stage, white paper bands sliding over it, ice-blue points, coral accent
    TYPE Sora display + Inter text
    LAYOUT stage bands transparent over a fixed 3D canvas, opaque paper bands scroll over it; stacks below 600px */
-:root{--fs-cap:13.4px;--fs-sm:15.1px;--fs-body:clamp(16px,calc(15.4px + .12vw),17px);--fs-lede:clamp(17px,calc(16px + .25vw),19.2px);--fs-h3:clamp(19.2px,calc(18px + .3vw),21.6px);--fs-h3l:clamp(21.6px,calc(19.5px + .55vw),27.5px);--fs-h2:clamp(22.5px,calc(19.5px + .8vw),30px);--fs-h1:clamp(35px,calc(31px + 1.1vw),44.5px);--fs-t1:clamp(23.6px,calc(20.8px + .72vw),30px);color-scheme:light dark;--deep:#061a33;--prus:#123d73;--ice:#cfe6ff;--coral:#e63946;--paper:light-dark(#ffffff,#0a1322);--ink:light-dark(#0c1726,#e8eef6);--mut:light-dark(#4a5a70,#9fb0c6);--line:light-dark(#dfe6ee,#1e2c41);--tint:light-dark(#eef4fb,#101e33)}
+:root{--fs-cap:13.4px;--fs-sm:15.1px;--fs-body:clamp(16px,calc(15.4px + .12vw),17px);--fs-lede:clamp(17px,calc(16px + .25vw),19.2px);--fs-h3:clamp(19.2px,calc(18px + .3vw),21.6px);--fs-h3l:clamp(21.6px,calc(19.5px + .55vw),27.5px);--fs-h2:clamp(18px,calc(17.12px + .225vw),20px);--fs-h1:clamp(35px,calc(31px + 1.1vw),44.5px);--fs-t1:clamp(22px,calc(20.7px + .337vw),25px);color-scheme:light dark;--deep:#061a33;--prus:#123d73;--ice:#cfe6ff;--coral:#e63946;--paper:light-dark(#ffffff,#0a1322);--ink:light-dark(#0c1726,#e8eef6);--mut:light-dark(#4a5a70,#9fb0c6);--line:light-dark(#dfe6ee,#1e2c41);--tint:light-dark(#eef4fb,#101e33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -700,7 +700,7 @@ $('#pcPanel').innerHTML=pcBody;
 $('#pcFeat').innerHTML=`<div class="art">${icon('insure')}</div><div style="display:grid;gap:18px;align-content:start"><div><span class="tag">Our specialty · 8+ years</span><h3 style="font-size:var(--fs-h3l)">P&amp;C insurance support, personal lines</h3><p style="color:var(--mut);margin-top:8px">Back-office and customer service support for insurance agencies, from quoting to renewals, handled by assistants who already know the business.</p></div>${pcBody}</div>`;
 document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.logov').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
-const fitPair=()=>{const els=[...document.querySelectorAll('.head .ask,.head .oneline')];if(!els.length)return;if(innerWidth<900){els.forEach(e=>e.style.fontSize='');return}let f=30;const fits=()=>els.every(e=>e.scrollWidth<=e.clientWidth+1);els.forEach(e=>e.style.fontSize=f+'px');while(!fits()&&f>16){f-=.5;els.forEach(e=>e.style.fontSize=f+'px')}};
+const fitPair=()=>{const els=[...document.querySelectorAll('.head .ask,.head .oneline')];if(!els.length)return;if(innerWidth<900){els.forEach(e=>e.style.fontSize='');return}let f=20;const fits=()=>els.every(e=>e.scrollWidth<=e.clientWidth+1);els.forEach(e=>e.style.fontSize=f+'px');while(!fits()&&f>16){f-=.5;els.forEach(e=>e.style.fontSize=f+'px')}};
 fitPair();addEventListener('resize',fitPair);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPair);addEventListener('hashchange',()=>setTimeout(fitPair,50));
 $('#yr').textContent=new Date().getFullYear();
 /* about art: a team of blocks around a globe */
