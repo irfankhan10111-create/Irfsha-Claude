@@ -21,8 +21,8 @@
 <meta name="twitter:title" content="IRFSHA | Managed Virtual Assistants &amp; Business Support">
 <meta name="twitter:description" content="IRFSHA is a managed virtual assistant and business support partner for U.S. businesses. Save time, reduce operational workload and grow, from $800 a month.">
 <meta name="twitter:image" content="https://irfsha.vercel.app/og-image.jpg">
-<link rel="icon" type="image/png" href="icon-gemini.png">
-<link rel="apple-touch-icon" href="icon-gemini.png">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "IRFSHA Outsourcing", "alternateName": "IRFSHA", "slogan": "Your Virtual Partner", "description": "Managed virtual assistant and business support partner for U.S. businesses. Dedicated assistants who work U.S. hours, backed by a success manager, for admin and operations, executive assistance, customer support, bookkeeping, digital marketing, research, IT support, AI automation and P&C personal lines insurance support.", "areaServed": {"@type": "Country", "name": "United States"}, "priceRange": "From $800 per month", "image": "og-image.jpg", "logo": "logo-color.png", "knowsAbout": ["Virtual assistant services", "Executive assistance", "Customer support outsourcing", "Bookkeeping", "P&C insurance back-office support", "Personal lines insurance", "Real estate and property management support"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Virtual assistant services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Admin & Operations", "description": "Daily operations keep running smoothly, without you chasing every inbox, file and follow-up."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Executive Assistance", "description": "Get hours back in your week while your calendar, travel and priorities are handled for you."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Customer Support", "description": "Customers get fast, friendly answers during your business hours, so no request slips through."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bookkeeping & Finance", "description": "Books stay current and invoices go out on time, so you always know where your numbers stand."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Digital marketing", "description": "Stay visible online with consistent posts, campaigns and reports, without the cost of an agency."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Research and data", "description": "Make decisions faster with clear research and clean, organized data."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "IT and web support", "description": "Your website and everyday tech stay up to date, so small issues never become emergencies."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI and automation", "description": "Automate repetitive work with the right tools, with a person checking every result."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "P&C insurance support (personal lines)", "description": "Quoting, policy issuance, endorsements, renewals and claims follow-up for insurance agencies."}}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How fast can I start?", "acceptedAnswer": {"@type": "Answer", "text": "Most clients meet their shortlist and start delegating within 48 hours of the first call."}}, {"@type": "Question", "name": "Will I work with the same person every day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You get one dedicated assistant who learns your business. A trained backup covers leave so work never pauses."}}, {"@type": "Question", "name": "How do you keep my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Every team member signs an NDA, uses a password manager and gets only the access their tasks need. We can sign your own NDA too."}}, {"@type": "Question", "name": "What if it isn't a good fit?", "acceptedAnswer": {"@type": "Answer", "text": "Tell your success manager. We introduce a replacement at no extra cost and hand over the process notes."}}, {"@type": "Question", "name": "Are there setup fees?", "acceptedAnswer": {"@type": "Answer", "text": "No setup or recruiting fees. You pay the monthly plan from the first week."}}, {"@type": "Question", "name": "What happens to unused hours?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 10% of unused hours roll into the next month on Full-time and Team plans."}}, {"@type": "Question", "name": "Can I change plans?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Move between plans or cancel with 30 days' notice."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly by card or bank transfer, invoiced at the start of each month."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,11 @@ p{margin:0}a{color:inherit}
 <style>
 #stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:radial-gradient(1200px 800px at 75% 35%,#0d3f70 0%,#082848 45%,#061a33 100%)}
 .skip{position:fixed;left:12px;top:-60px;z-index:60;background:#fff;color:#061a33;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}.skip:focus{top:12px}main:focus{outline:none}
+/* brand consistency: one corner scale and one shadow style */
+:root{--sh-card:0 1px 2px rgba(6,26,51,.05),0 10px 26px -18px rgba(6,26,51,.22);--sh-hover:0 2px 4px rgba(6,26,51,.05),0 20px 40px -22px rgba(6,26,51,.4)}
+.card,.svc,.step,.incl,.plan,.panel,.calc{box-shadow:var(--sh-card)}.incl,.plan,.panel,.calc{transition:box-shadow .3s,border-color .3s}
+.stage .card,.stage .step,.prus .card{box-shadow:none}
+.plan:hover,.incl:hover,.step:not(.steplink):hover{box-shadow:var(--sh-hover)}.plan.hot:hover{box-shadow:0 28px 56px -30px rgba(230,57,70,.7)}
 /* phone booking bar */
 .mbar{display:none}
 @media (max-width:760px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:19;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(6,26,51,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);gap:10px;align-items:center;transform:translateY(110%);transition:transform .35s cubic-bezier(.16,1,.3,1);visibility:hidden}
@@ -130,7 +135,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 @media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.card .art,.step .art{aspect-ratio:16/9}.card .art svg,.step .art svg{width:auto;height:88%}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 22px;display:grid;gap:10px;align-content:start;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;text-decoration:none}
-.card:hover{box-shadow:0 18px 40px -22px rgba(11,79,138,.55)}
+.card:hover{box-shadow:var(--sh-hover)}
 .card p{color:var(--mut);font-size:15px}
 .svcbtn{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .head .hsub{grid-column:1/-1;margin:-8px 0 0;max-width:1240px;text-wrap:balance;color:var(--mut);font-size:var(--fs-lede);line-height:1.6}.svcbtn .cd{margin:6px 0 14px;color:var(--mut);font-size:15px;line-height:1.5}.svcbtn .more{margin-top:2px;display:inline-flex;align-items:center;gap:6px;color:var(--coral);font-weight:600;font-size:15px}.svcbtn .more::after{content:"→";transition:transform .2s}.svcbtn:hover .more::after{transform:translateX(4px)}
@@ -226,7 +231,7 @@ section.stack .lede{color:#b9cbe3}
 
 <style>
 .relay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.relay .fig{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}.side{background:rgba(6,26,51,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(18px,3vw,32px);display:grid;gap:22px}.side .fig{max-width:340px;margin:0 auto}.side .promises{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;border-top:1px solid rgba(255,255,255,.16)}.side .promises div{padding:16px 0 4px}.side .promises b{font-size:20px}.side .note{margin-top:-8px}@media(max-width:520px){.side .promises b{font-size:17px}}
+.relay .fig{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}.side{background:rgba(6,26,51,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:clamp(18px,3vw,32px);display:grid;gap:22px}.side .fig{max-width:340px;margin:0 auto}.side .promises{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;border-top:1px solid rgba(255,255,255,.16)}.side .promises div{padding:16px 0 4px}.side .promises b{font-size:20px}.side .note{margin-top:-8px}@media(max-width:520px){.side .promises b{font-size:17px}}
 .relay .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:grid;gap:12px;margin-top:26px}
 .legend div{display:flex;gap:12px;align-items:baseline}.tz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}.tz div{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;background:rgba(255,255,255,.04)}.tz b{display:block;font:600 20px Sora,sans-serif;white-space:nowrap}.tz small{display:block;color:#b9cbe3;font-size:13px}.tz em{font-style:normal;font-size:13px;font-weight:600}.tz .on{color:#7ee2a8}.tz .off{color:#9fb6d3}@media(max-width:520px){.tz{grid-template-columns:repeat(2,minmax(0,1fr))}}.legend i{flex:none;width:14px;height:14px;border-radius:4px;transform:translateY(2px)}
@@ -259,7 +264,7 @@ section.stack .lede{color:#b9cbe3}
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;perspective:1000px}
-.step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start;will-change:transform}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start;will-change:transform}
 .step .art{aspect-ratio:16/10}
 .step p{color:var(--mut)}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
@@ -367,7 +372,7 @@ section.stack .lede{color:#b9cbe3}
 .tc{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:500}.price .tc{font-size:.4em;color:var(--mut)}.tcs{display:block;font-size:12.5px;opacity:.85;margin-top:4px;font-weight:400}.hero .hprice .tcs{color:#9fb6d3}.pline .tcs{color:var(--mut)}.tcs a,.tcnote a{display:inline-block;padding:8px 0;margin:-8px 0;color:inherit;text-decoration:underline;text-underline-offset:2px}.tcs a:hover,.tcnote a:hover{color:var(--coral)}
 .hero-copy h1 .hll{display:block}
 .dart{position:relative}.dart .vmute{top:12px;right:12px}
-.feat .art.pcv{aspect-ratio:9/16;background:#061a33;border-radius:18px;overflow:hidden}.feat .art.pcv video{object-fit:cover}
+.feat .art.pcv{aspect-ratio:9/16;background:#061a33;border-radius:14px;overflow:hidden}.feat .art.pcv video{object-fit:cover}
 @media(max-width:760px){.feat .art.pcv{width:min(100%,340px);justify-self:center}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Full-screen home pages (desktop, mouse or trackpad): each home section fills one screen below the menu bar */
@@ -419,7 +424,7 @@ section.close::before{content:"";position:absolute;left:0;right:0;top:0;height:3
 section.close::after{content:"";position:absolute;left:-10%;bottom:-30%;width:70%;height:80%;background:radial-gradient(closest-side,rgba(230,57,70,.22),transparent 70%);pointer-events:none;z-index:0}
 section.close .wrap{position:relative;z-index:1}
 .svart{position:relative}.svc .art.photo img{transition:transform .6s cubic-bezier(.16,1,.3,1)}.svc:hover .art.photo img{transform:scale(1.06)}
-.svc{transition:box-shadow .3s,border-color .3s}.svc:hover{box-shadow:0 18px 40px -22px rgba(6,26,51,.35);border-color:rgba(230,57,70,0.35);border-color:color-mix(in srgb,var(--coral) 35%,var(--line))}
+.svc{transition:box-shadow .3s,border-color .3s}.svc:hover{box-shadow:var(--sh-hover);border-color:rgba(230,57,70,0.35);border-color:color-mix(in srgb,var(--coral) 35%,var(--line))}
 .svbadge{position:absolute;right:-10px;bottom:-12px;width:58px;height:58px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 24px -10px rgba(6,26,51,.45);display:grid;place-items:center;animation:svfloat 4s ease-in-out infinite alternate;animation-delay:calc(var(--f) * -1)}.svbadge svg{width:44px;height:34px}@keyframes svfloat{to{transform:translateY(-6px)}}
 .svn{display:block;font:400 var(--fs-cap)/1 Sora,sans-serif;letter-spacing:.12em;color:var(--coral);margin:4px 0 8px}
 .svc li.svc-ck,.svc li:has(.ck){padding-left:24px}.svc li:has(.ck)::before{display:none}.svc .ck{position:absolute;left:0;top:.28em;width:16px;height:16px}.svc .ck path{fill:none;stroke:var(--coral);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:0}
@@ -427,7 +432,7 @@ section.close .wrap{position:relative;z-index:1}
 .js-rv .svc .ck path{stroke-dashoffset:16;transition:stroke-dashoffset .45s ease-out}.js-rv .svc.in .ck path{stroke-dashoffset:0;transition-delay:calc(var(--d,0ms) + 350ms + var(--j)*120ms)}
 @media(max-width:760px){.svbadge{width:50px;height:50px;right:8px;bottom:-14px}.svbadge svg{width:38px;height:30px}.svhead{margin:32px 0 20px}}
 @media(prefers-reduced-motion:reduce){.page:not([hidden]) .sfacts li,.svbadge{animation:none}.js-rv .rv{opacity:1;transform:none;transition:none}.js-rv .svc .ck path{stroke-dashoffset:0;transition:none}.svhead .svh::after{transform:none}.svc .art.photo img{transition:none}}
-.svc{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px}
+.svc{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
 .svc .art{aspect-ratio:1}
 .svc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
 .svc li{padding-left:20px;position:relative}.svc li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--coral)}

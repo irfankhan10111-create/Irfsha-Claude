@@ -154,8 +154,8 @@ ${m.article?.published ? `<meta property="article:published_time" content="${m.a
 <meta name="twitter:title" content="${esc(m.title)}">
 <meta name="twitter:description" content="${esc(m.desc)}">
 <meta name="twitter:image" content="${esc(m.image || `${SITE}/og-image.jpg`)}">
-<link rel="icon" type="image/png" href="/icon-gemini.png">
-<link rel="apple-touch-icon" href="/icon-gemini.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${m.ld ? ldTag(m.ld) + '\n' : ''}${shell.fonts}
 <style>${shell.css}
 ${css}</style>
