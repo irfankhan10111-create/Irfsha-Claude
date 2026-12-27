@@ -387,6 +387,8 @@ html.fp [data-pg="02"] .homerail p{margin-bottom:8px}html.fp [data-pg="02"] .hom
 @media (max-height:900px){html.fp [data-pg="02"] .card .art{height:clamp(84px,calc((92vh - 690px)/2),250px)}html.fp [data-pg="02"] .card{padding:10px 10px 12px;gap:5px}html.fp [data-pg="02"] .card h3{font-size:17px}html.fp [data-pg="02"] .wrap>.row{margin-top:10px!important}html.fp [data-pg="02"] .homerail{margin-top:12px!important}html.fp [data-pg="02"] .homerail p{font-size:13.4px;margin-bottom:6px}html.fp [data-pg="02"] .head{margin-bottom:14px}}
 @media (max-height:880px){html.fp [data-pg="03"] #pcPanel{padding:14px 18px;gap:8px}html.fp [data-pg="03"] #pcPanel h3{font-size:15px;margin-bottom:4px}html.fp [data-pg="03"] .pcflow{transform:scale(.86);transform-origin:left top;margin-bottom:-8px}html.fp [data-pg="03"] .ticks{font-size:13.4px;line-height:1.3;gap:2px 16px}html.fp [data-pg="03"] .chips.sm span{padding:4px 10px;font-size:13px}html.fp [data-pg="03"] .rail .pill{padding-top:2px;padding-bottom:2px}html.fp [data-pg="03"] .guard{padding-top:8px;font-size:12.5px;line-height:1.4}html.fp [data-pg="03"] .note{font-size:12px}html.fp [data-pg="03"] .lede{font-size:16px;line-height:1.5}html.fp [data-pg="03"] .big{margin:14px 0 6px}}
 @media (max-height:740px){html.fp .page[data-route="home"]>section:not(.hero){padding-top:10px;padding-bottom:10px}html.fp .pgh{margin-bottom:6px;padding-top:3px;padding-bottom:3px}html.fp .head{margin-bottom:14px}html.fp .relay .lede,html.fp .close .lede{margin-top:10px!important}html.fp [data-pg="04"] .legend{margin-top:10px}html.fp [data-pg="06"] .mgrid{gap:12px;margin-bottom:0}html.fp [data-pg="06"] .mg{padding:14px 16px;gap:5px}html.fp [data-pg="07"] .pline{margin-top:12px;padding:12px 18px}html.fp [data-pg="07"] .cmph{margin-bottom:8px}html.fp .page[data-route="home"]>section[data-pg="04"]{padding-top:4px;padding-bottom:4px}}
+/* Phones and tablets: native swipe snapping on the home page; every page start is a stop, long pages scroll freely inside */
+@media (hover:none),(pointer:coarse),(max-width:1023px){html.msnap{scroll-snap-type:y mandatory;scroll-padding-top:var(--mhdr,64px)}html.msnap .page[data-route="home"]>section{scroll-snap-align:start;scroll-snap-stop:always}html.msnap .page[data-route="home"]>section:not(.hero){min-height:calc(100vh - var(--mhdr,64px));min-height:calc(100svh - var(--mhdr,64px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}html.msnap .page[data-route="home"]>section>.wrap{width:100%}html.msnap footer{scroll-snap-align:end}}
 .svart{position:relative}.svc .art.photo img{transition:transform .6s cubic-bezier(.16,1,.3,1)}.svc:hover .art.photo img{transform:scale(1.06)}
 .svc{transition:box-shadow .3s,border-color .3s}.svc:hover{box-shadow:0 18px 40px -22px rgba(6,26,51,.35);border-color:rgba(230,57,70,0.35);border-color:color-mix(in srgb,var(--coral) 35%,var(--line))}
 .svbadge{position:absolute;right:-10px;bottom:-12px;width:58px;height:58px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 24px -10px rgba(6,26,51,.45);display:grid;place-items:center;animation:svfloat 4s ease-in-out infinite alternate;animation-delay:calc(var(--f) * -1)}.svbadge svg{width:44px;height:34px}@keyframes svfloat{to{transform:translateY(-6px)}}
@@ -906,6 +908,13 @@ const upd=()=>{const home=!document.querySelector('.page[data-route="home"]').hi
   btns.forEach((b,i)=>b.setAttribute('aria-current',i===k?'true':'false'))};
 addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',()=>setTimeout(upd,60));addEventListener('resize',upd);upd();
 })();
+</script>
+<script>
+/* Phones/tablets: switch native snapping on only while the home page is showing */
+(()=>{const mq=matchMedia('(hover:none),(pointer:coarse),(max-width:1023px)');const rm=matchMedia('(prefers-reduced-motion: reduce)');const H=document.documentElement;
+const set=()=>{const home=!document.querySelector('.page[data-route="home"]').hidden;const on=mq.matches&&!rm.matches&&home&&!H.classList.contains('fp');H.classList.toggle('msnap',on);
+  if(on){const hd=document.querySelector('header');if(hd)H.style.setProperty('--mhdr',Math.round(hd.getBoundingClientRect().height)+'px')}};
+addEventListener('hashchange',()=>setTimeout(set,30));addEventListener('resize',set);mq.addEventListener&&mq.addEventListener('change',set);set();})();
 </script>
 </body>
 </html>
