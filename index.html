@@ -939,7 +939,7 @@ const layout=()=>{const vh=innerHeight-HDR,M=maxY(),stops=[0],free=[];
   stops.push(M);return {vh,free,stops:[...new Set(stops.map(v=>Math.max(0,Math.min(Math.round(v),M))))].sort((a,b)=>a-b)}};
 const stopAnim=()=>{if(anim){cancelAnimationFrame(anim);anim=0;busy=false}};
 const glide=t=>{const y0=scrollY,d=t-y0;if(Math.abs(d)<2)return;busy=true;const D=Math.min(520,260+Math.abs(d)*.25),t0=performance.now();
-  const f=n=>{const q=Math.min(1,(n-t0)/D),e=1-Math.pow(1-q,3);scrollTo(0,y0+d*e);if(q<1)anim=requestAnimationFrame(f);else{anim=0;setTimeout(()=>{busy=false;restY=scrollY},60)}};anim=requestAnimationFrame(f)};
+  const f=n=>{const q=Math.min(1,(n-t0)/D),e=1-Math.pow(1-q,3);scrollTo(0,y0+d*e);if(q<1)anim=requestAnimationFrame(f);else{anim=0;busy=false;restY=Math.round(t)}};anim=requestAnimationFrame(f)};
 const settle=()=>{if(busy)return;const y=scrollY,dir=Math.sign(y-restY);restY=y;if(off()||!dir)return;
   const L=layout();if(L.free.some(([a,b])=>y>a&&y<b))return;
   const ahead=dir>0?L.stops.find(v=>v>y+2):[...L.stops].reverse().find(v=>v<y-2),behind=dir>0?[...L.stops].reverse().find(v=>v<=y+2):L.stops.find(v=>v>=y-2);
@@ -947,9 +947,9 @@ const settle=()=>{if(busy)return;const y=scrollY,dir=Math.sign(y-restY);restY=y;
   const gap=Math.abs(ahead-behind),moved=Math.abs(y-behind);
   glide(moved>=Math.min(Math.max(40,L.vh*.06),gap*.5)?ahead:behind)};
 addEventListener('scroll',()=>{if(busy)return;clearTimeout(idleT);idleT=setTimeout(settle,150)},{passive:true});addEventListener('hashchange',()=>setTimeout(()=>{restY=scrollY},80));addEventListener('resize',()=>{restY=scrollY});
-if('onscrollend' in window)addEventListener('scrollend',()=>{if(!busy){clearTimeout(idleT);idleT=setTimeout(settle,40)}});
+if('onscrollend' in window)addEventListener('scrollend',()=>{if(!busy){clearTimeout(idleT);idleT=setTimeout(settle,120)}});
 /* a new wheel, key or pointer press cancels a glide that is still running */
-['wheel','keydown','pointerdown','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(anim&&ev!=='keydown'||anim&&/Page|Arrow| |Home|End/.test(e.key)){stopAnim();restY=scrollY}},{passive:true}));
+['wheel','keydown','pointerdown','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(anim&&ev!=='keydown'||anim&&/Page|Arrow| |Home|End/.test(e.key)){stopAnim()}},{passive:true}));
 })();
 </script>
 <script>
