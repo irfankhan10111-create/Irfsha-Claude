@@ -342,8 +342,6 @@ section.stack .lede{color:#b9cbe3}
 .feat .art.pcv{aspect-ratio:9/16;background:#061a33;border-radius:18px;overflow:hidden}.feat .art.pcv video{object-fit:cover}
 @media(max-width:760px){.feat .art.pcv{width:min(100%,340px);justify-self:center}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-/* Gentle scroll snapping: desktop with mouse or trackpad only; phones and tablets keep free scrolling */
-@media (min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){html{scroll-snap-type:y proximity;scroll-padding-top:var(--hdr,95px)}.page>section{scroll-snap-align:start}.page>section.hero{scroll-snap-align:start}}
 .svart{position:relative}.svc .art.photo img{transition:transform .6s cubic-bezier(.16,1,.3,1)}.svc:hover .art.photo img{transform:scale(1.06)}
 .svc{transition:box-shadow .3s,border-color .3s}.svc:hover{box-shadow:0 18px 40px -22px rgba(6,26,51,.35);border-color:rgba(230,57,70,0.35);border-color:color-mix(in srgb,var(--coral) 35%,var(--line))}
 .svbadge{position:absolute;right:-10px;bottom:-12px;width:58px;height:58px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 24px -10px rgba(6,26,51,.45);display:grid;place-items:center;animation:svfloat 4s ease-in-out infinite alternate;animation-delay:calc(var(--f) * -1)}.svbadge svg{width:44px;height:34px}@keyframes svfloat{to{transform:translateY(-6px)}}
@@ -817,6 +815,42 @@ R.render(scene,cam);requestAnimationFrame(frame)};
 frame();
 }
 }
+</script>
+
+<script>
+/* Medium scroll snapping (desktop with mouse or trackpad, 1024px+): when scrolling stops, the page settles on the nearest
+   section top (or the end of a long section); a fast flick never skips a whole section. Inside long sections it stays free. */
+(()=>{const mq=matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+const HDR=95;let busy=false,startY=scrollY,t=0,lastRun=0;
+const secs=()=>[...document.querySelectorAll('.page:not([hidden])>section')].map(s=>{const r=s.getBoundingClientRect();return{top:Math.round(r.top+scrollY-HDR),h:Math.round(r.height)}});
+const go=y=>{y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));if(Math.abs(y-scrollY)<3){startY=scrollY;return}busy=true;scrollTo({top:y,behavior:'smooth'});
+  const done=()=>{removeEventListener('scrollend',done);setTimeout(()=>{busy=false;startY=scrollY},350)};if('onscrollend' in window)addEventListener('scrollend',done);setTimeout(()=>{if(busy)done()},900)};
+const settle=()=>{if(!mq.matches||busy||document.querySelector('#svcDlg[open]'))return;const L=secs();if(!L.length)return;const y=scrollY,vh=innerHeight-HDR,maxY=document.documentElement.scrollHeight-innerHeight;
+  if(y>=maxY-2){startY=y;return} /* at the very bottom (footer) */
+  const dir=Math.sign(y-startY);
+  /* never skip a section start: stop at the first section boundary this gesture passed */
+  const clampY=v=>Math.max(0,Math.min(v,maxY));
+  const ptsAll=[...new Set([...L.flatMap(s=>s.h>vh+40?[s.top,s.top+s.h-vh]:[s.top]),maxY].map(clampY))].sort((a,b)=>a-b);
+  const tops=[...new Set(L.map(s=>clampY(s.top)))].sort((a,b)=>a-b);
+  if(dir>0){const c=tops.find(v=>v>startY+2&&v<y-2);if(c!==undefined){go(c);return}}
+  if(dir<0){const c=[...tops].reverse().find(v=>v<startY-2&&v>y+2);if(c!==undefined){const back=ptsAll.filter(v=>v<c-2).pop();go(back!==undefined?back:0);return}}
+  /* free reading inside a long section */
+  const cur=L.filter(s=>s.top<=y+1).pop()||L[0];
+  if(cur.h>vh+40&&y>cur.top+60&&y<cur.top+cur.h-vh-60){startY=y;return}
+  /* otherwise settle on a section top or a long section's end, following the scroll direction */
+  const pts=[...new Set([...L.flatMap(s=>s.h>vh+40?[s.top,s.top+s.h-vh]:[s.top]),maxY].map(v=>Math.max(0,Math.min(v,maxY))))].sort((a,b)=>a-b);
+  const prev=pts.filter(v=>v<=y).pop(),next=pts.find(v=>v>=y);
+  const near=(a,c)=>a===undefined?c:c===undefined?a:(y-a<=c-y?a:c);
+  let target;
+  if(Math.abs(y-startY)<vh*0.08)target=near(prev,next);
+  else if(dir>0)target=(prev!==undefined&&prev>startY+2)?near(prev,next):(next!==undefined?next:prev);
+  else target=(next!==undefined&&next<startY-2)?near(prev,next):(prev!==undefined?prev:next);
+  if(target===undefined){startY=y;return}
+  go(target)};
+addEventListener('scroll',()=>{if(busy)return;clearTimeout(t);t=setTimeout(settle,160)},{passive:true});
+addEventListener('wheel',e=>{if(busy&&mq.matches)e.preventDefault()},{passive:false});
+addEventListener('hashchange',()=>{startY=0});
+})();
 </script>
 </body>
 </html>
