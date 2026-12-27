@@ -246,7 +246,7 @@ section.stack .lede{color:#b9cbe3}
 .step p{color:var(--mut)}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section data-pg="05" data-pgt="How It Works" data-pgd="Start delegating in about 48 hours" class="paper band tinted">
+<section data-pg="05" data-pgt="How It Works" data-pgd="Start delegating in about 48 hours" class="paper band">
   <div class="wrap">
     <p class="pgh"><span class="pgn" aria-hidden="true">05</span><span>How It Works</span></p>
     <div class="head"><h2>Start delegating in about 48 Hours</h2><p class="lede">Meet your shortlist and start delegating within 48 hours, with a success manager checking quality from day one.</p></div>
@@ -263,7 +263,7 @@ section.stack .lede{color:#b9cbe3}
 .cmp thead .us{color:var(--coral)}
 @media(max-width:600px){.cmp{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}.stack td:first-child{display:block;font-size:16px}.stack td:first-child::before{content:none}.cmp .us{background:none;color:var(--ink)}}
 </style>
-<section data-pg="06" data-pgt="What Managed Means" data-pgd="The team and process behind your assistant" class="paper band">
+<section data-pg="06" data-pgt="What Managed Means" data-pgd="The team and process behind your assistant" class="paper band prus">
   <div class="wrap">
     <p class="pgh"><span class="pgn" aria-hidden="true">06</span><span>What Managed Means</span></p>
     <div class="head"><h2 class="zoomy zs">What &ldquo;managed&rdquo; means for your business</h2><p class="lede">You don&rsquo;t just get an assistant. You get the team, the process and the accountability behind them, so the work gets done without you managing it.</p></div>
@@ -389,6 +389,17 @@ html.fp [data-pg="02"] .homerail p{margin-bottom:8px}html.fp [data-pg="02"] .hom
 @media (max-height:740px){html.fp .page[data-route="home"]>section:not(.hero){padding-top:10px;padding-bottom:10px}html.fp .pgh{margin-bottom:6px;padding-top:3px;padding-bottom:3px}html.fp .head{margin-bottom:14px}html.fp .relay .lede,html.fp .close .lede{margin-top:10px!important}html.fp [data-pg="04"] .legend{margin-top:10px}html.fp [data-pg="06"] .mgrid{gap:12px;margin-bottom:0}html.fp [data-pg="06"] .mg{padding:14px 16px;gap:5px}html.fp [data-pg="07"] .pline{margin-top:12px;padding:12px 18px}html.fp [data-pg="07"] .cmph{margin-bottom:8px}html.fp .page[data-route="home"]>section[data-pg="04"]{padding-top:4px;padding-bottom:4px}}
 /* Phones and tablets: native swipe snapping on the home page; every page start is a stop, long pages scroll freely inside */
 @media (hover:none),(pointer:coarse),(max-width:1023px){html.msnap{scroll-snap-type:y mandatory;scroll-padding-top:var(--mhdr,64px)}html.msnap .page[data-route="home"]>section{scroll-snap-align:start;scroll-snap-stop:always}html.msnap .page[data-route="home"]>section:not(.hero){min-height:calc(100vh - var(--mhdr,64px));min-height:calc(100svh - var(--mhdr,64px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}html.msnap .page[data-route="home"]>section>.wrap{width:100%}html.msnap footer{scroll-snap-align:end}}
+/* Page colour rhythm: Prussian blue page with white cards; coral accent on the closing page */
+section.prus{background:#123d73;background:linear-gradient(160deg,#16467f 0%,#123d73 55%,#0e3263 100%);color:#fff}
+section.prus h2,section.prus .head h2{color:#fff}section.prus .lede{color:#d3e2f5}
+section.prus .pgh{background:rgba(255,255,255,.1);border-color:rgba(255,107,117,.6);color:#ff8a93}
+section.prus .mg{background:#fff;border-color:rgba(255,255,255,.5);color:#0c1726;box-shadow:0 18px 40px -26px rgba(0,0,0,.55)}
+section.prus .mg h3{color:#0c1726}section.prus .mg p{color:#4a5a70}
+section.prus .mg:hover{border-color:#e63946}
+section.close{position:relative}
+section.close::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#e63946 20%,#ff6b75 50%,#e63946 80%,transparent);z-index:2;pointer-events:none}
+section.close::after{content:"";position:absolute;left:-10%;bottom:-30%;width:70%;height:80%;background:radial-gradient(closest-side,rgba(230,57,70,.22),transparent 70%);pointer-events:none;z-index:0}
+section.close .wrap{position:relative;z-index:1}
 .svart{position:relative}.svc .art.photo img{transition:transform .6s cubic-bezier(.16,1,.3,1)}.svc:hover .art.photo img{transform:scale(1.06)}
 .svc{transition:box-shadow .3s,border-color .3s}.svc:hover{box-shadow:0 18px 40px -22px rgba(6,26,51,.35);border-color:rgba(230,57,70,0.35);border-color:color-mix(in srgb,var(--coral) 35%,var(--line))}
 .svbadge{position:absolute;right:-10px;bottom:-12px;width:58px;height:58px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 24px -10px rgba(6,26,51,.45);display:grid;place-items:center;animation:svfloat 4s ease-in-out infinite alternate;animation-delay:calc(var(--f) * -1)}.svbadge svg{width:44px;height:34px}@keyframes svfloat{to{transform:translateY(-6px)}}
