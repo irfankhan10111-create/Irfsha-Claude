@@ -833,8 +833,12 @@ const routes=['home','services','industries','how-it-works','pricing','about','c
 const links=$('#links'),mb=$('#menuBtn');let cur='home',shown=0;
 mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 const TITLES={home:'IRFSHA | Managed Virtual Assistants & Business Support',services:'Managed Virtual Assistant Services | IRFSHA Outsourcing',industries:'Industries We Support | IRFSHA Outsourcing','how-it-works':'How It Works | IRFSHA Outsourcing',pricing:'Managed Virtual Assistant Pricing from $800/month | IRFSHA Outsourcing',about:'About IRFSHA Outsourcing',contact:"Contact IRFSHA Outsourcing | Let's Talk Business"};
-const show=()=>{if(toBlog())return;let r=location.hash.slice(1);if(!routes.includes(r))r='home';cur=r;document.title=TITLES[r];pages.forEach(p=>{const was=p.hidden;p.hidden=p.dataset.route!==r;if(!p.hidden&&was&&shown){p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter')}});shown=1;
-links.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const PATHS=document.documentElement.dataset.paths==='1';
+const curRoute=()=>{if(PATHS){const seg=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').toLowerCase();if(routes.includes(seg))return seg;const h=location.hash.slice(1);if(!seg&&routes.includes(h)){history.replaceState(null,'',h==='home'?'/':'/'+h);return h}return 'home'}const r=location.hash.slice(1);return routes.includes(r)?r:'home'};
+const hrefOf=r=>PATHS?(r==='home'?'/':'/'+r):'#'+r;
+if(PATHS){const RT=new RegExp('^/('+routes.join('|')+')?$');document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;const h=a.getAttribute('href');if(!RT.test(h))return;e.preventDefault();if(h!==location.pathname)history.pushState(null,'',h);dispatchEvent(new HashChangeEvent('hashchange'))});addEventListener('popstate',()=>dispatchEvent(new HashChangeEvent('hashchange')))}
+const show=()=>{if(toBlog())return;const r=curRoute();cur=r;document.title=TITLES[r];pages.forEach(p=>{const was=p.hidden;p.hidden=p.dataset.route!==r;if(!p.hidden&&was&&shown){p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter')}});shown=1;
+links.querySelectorAll('a').forEach(a=>a.getAttribute('href')===hrefOf(r)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 links.classList.remove('open');mb.setAttribute('aria-expanded','false');window.scrollTo(0,0);onScroll()};
 
 /* ---------- scroll effects ---------- */
@@ -850,7 +854,7 @@ addEventListener('hashchange',show);show();
 $('#skipLink').addEventListener('click',e=>{e.preventDefault();const pg=pages.find(p=>!p.hidden),h=pg&&pg.querySelector('h1');const t=h||$('#main');if(h&&!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');t.focus({preventScroll:true});t.scrollIntoView({block:'start'})});
 /* ---------- phone booking bar ---------- */
 {const mb2=$('#mbar'),mq=matchMedia('(max-width:760px)');let q=false;
-const chk=()=>{q=false;if(!mq.matches){mb2.classList.remove('show');return}const r=location.hash.slice(1)||'home';let on=r!=='contact'&&scrollY>innerHeight*.6&&!links.classList.contains('open');
+const chk=()=>{q=false;if(!mq.matches){mb2.classList.remove('show');return}const r=curRoute();let on=r!=='contact'&&scrollY>innerHeight*.6&&!links.classList.contains('open');
 if(on){const H=innerHeight;for(const el of document.querySelectorAll('footer, .page:not([hidden]) section.close, .page:not([hidden]) .plan .btn')){const b=el.getBoundingClientRect();if(b.top<H-40&&b.bottom>60){on=false;break}}}
 mb2.classList.toggle('show',on);mb2.inert=!on};
 const go=()=>{if(!q){q=true;requestAnimationFrame(chk)}};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('hashchange',()=>setTimeout(chk,80));$('#menuBtn').addEventListener('click',()=>setTimeout(chk,0));chk()}

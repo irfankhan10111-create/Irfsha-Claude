@@ -117,13 +117,43 @@ const card = (p, tag = 'h3') => {
   const c = img(p.cover, 'w=720&h=450');
   return `<a class="post" href="/blog/${p.slug}" data-c="${esc(JSON.stringify(p.cats || []))}"><div class="cov">${c ? `<img src="${esc(c)}" alt="${esc(p.alt || p.title)}" loading="lazy" decoding="async" width="720" height="450">` : globe}</div><div class="meta">${p.cats?.[0] ? `<span class="cat">${esc(p.cats[0])}</span>` : ''}<span>${esc(showDate(p.publishedAt))}</span><span>${esc(readTime(p))}</span></div><${tag} style="font-size:20px">${esc(p.title)}</${tag}>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}</a>`;
 };
-const state = (h, t, attr = '') => `<div class="bstate" style="grid-column:1/-1"${attr}><h2 style="font-size:22px">${h}</h2><p>${t}</p><a class="btn b3" href="/#contact">Let's Talk Business</a></div>`;
+const state = (h, t, attr = '') => `<div class="bstate" style="grid-column:1/-1"${attr}><h2 style="font-size:22px">${h}</h2><p>${t}</p><a class="btn b3" href="/contact">Let's Talk Business</a></div>`;
+
+// Each page of the main site gets its own web address (e.g. /pricing), title and description
+const ROUTES = ['services', 'industries', 'how-it-works', 'pricing', 'about', 'contact'];
+const ROUTE_META = {
+  services: ['Managed Virtual Assistant Services | IRFSHA Outsourcing', 'Admin, executive assistance, customer support, bookkeeping, marketing, research, IT, AI automation and P&C insurance support from managed virtual assistants.'],
+  industries: ['Industries We Support | IRFSHA Outsourcing', 'Managed virtual assistants for insurance agencies, real estate, healthcare admin, e-commerce, professional services and growing U.S. businesses.'],
+  'how-it-works': ['How It Works | IRFSHA Outsourcing', 'Book a free call, meet your shortlist within 48 hours and start delegating, with a success manager checking quality from day one.'],
+  pricing: ['Managed Virtual Assistant Pricing from $800/month | IRFSHA Outsourcing', 'Simple monthly plans for managed virtual assistants: Part-time from $800, Full-time from $1,600 and Team plans. No long-term contract.'],
+  about: ['About IRFSHA Outsourcing', 'IRFSHA Outsourcing is a managed virtual assistant and business support partner with 8+ years of experience supporting U.S. businesses.'],
+  contact: ["Contact IRFSHA Outsourcing | Let's Talk Business", 'Book a free consultation. Tell us about your work and we will suggest the tasks to start with, a plan and a time for your first call.'],
+};
+const attr = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+// One main-site page for a route: links become clean paths and the right section is shown first
+function routePage(home, r) {
+  let h = home.replace('<html lang="en">', '<html lang="en" data-paths="1">')
+    .replace(/href="#home"/g, 'href="/"').replace(new RegExp(`href="#(${ROUTES.join('|')})"`, 'g'), 'href="/$1"')
+    .replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")og-image\.jpg"/g, `$1${SITE}/og-image.jpg"`);
+  const url = r ? `${SITE}/${r}` : `${SITE}/`;
+  if (r) {
+    const [t, d] = ROUTE_META[r];
+    h = h.replace(/<title>[^<]*<\/title>/, `<title>${attr(t)}</title>`)
+      .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g, `$1${attr(d)}"`)
+      .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"/g, `$1${attr(t)}"`)
+      .replace('<div class="page" data-route="home">', '<div class="page" data-route="home" hidden>')
+      .replace(`<div class="page" data-route="${r}" hidden>`, `<div class="page" data-route="${r}">`);
+  }
+  // The FAQ answers sit on How it works and Pricing, so the FAQ data goes only there
+  if (r !== 'how-it-works' && r !== 'pricing') h = h.replace(/<script type="application\/ld\+json">\{"@context": "https:\/\/schema.org", "@type": "FAQPage"[\s\S]*?<\/script>\n?/, '');
+  return h.replace('</title>', `</title>\n<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">`);
+}
 
 // Header, footer and styles are read from index.html, so the blog always matches the main site.
 function shellFrom(home) {
   const take = (re, what) => { const m = home.match(re); if (!m) throw new Error(`index.html: could not find ${what}`); return m; };
   const abs = h => h
-    .replace(/href="#blog"/g, 'href="/blog"').replace(/href="#/g, 'href="/#')
+    .replace(/href="#blog"/g, 'href="/blog"').replace(/href="#home"/g, 'href="/"').replace(new RegExp(`href="#(${ROUTES.join('|')})"`, 'g'), 'href="/$1"').replace(/href="#/g, 'href="/#')
     .replace(/\b(src|poster|href)="(?!\/|#|[a-z][a-z0-9+.-]*:)/gi, '$1="/');
   const base = take(/<style>([\s\S]*?)<\/style>\s*<\/head>/, 'the base styles')[1];
   const head = take(/<body>\s*(?:<a class="skip"[^>]*>[^<]*<\/a>\s*)?<style>([\s\S]*?)<\/style>\s*<canvas id="stage"[^>]*><\/canvas>\s*(<header>[\s\S]*?<\/header>)/, 'the header');
@@ -220,7 +250,7 @@ ${hasToc ? `<nav class="toc" aria-label="On this page"><details open><summary>On
 <div class="prose">${intro}${sections}${body}${takeaways.length ? `<div class="kt" id="s-key-takeaways"><h2>Key takeaways</h2><ul>${items(takeaways)}</ul></div>` : ''}${faqs.length ? `<h2 id="s-faq">Frequently asked questions</h2><div class="pfaq">${faqs.map(f => `<details><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join('')}</div>` : ''}</div>
 ${p.author && (p.role || p.bio) ? `<div class="abox"><span class="av" aria-hidden="true">${esc(initials)}</span><div><b>${esc(p.author)}</b>${p.role ? `<small>${esc(p.role)}</small>` : ''}${p.bio ? `<p>${esc(p.bio)}</p>` : ''}</div></div>` : ''}
 ${related.length ? `<div class="rel"><h2>Keep reading</h2><div class="bgrid">${related.map(x => card(x)).join('')}</div></div>` : ''}
-<div class="artcta"><h2 style="font-size:19px">${esc(p.ctaHeading || 'Ready to hand off the busywork?')}</h2><p style="color:var(--mut)">${esc(p.ctaText || "Tell us what's keeping you busy and we'll map what to delegate first.")}</p><a class="btn b1" href="/#contact">Let's Talk Business</a></div>
+<div class="artcta"><h2 style="font-size:19px">${esc(p.ctaHeading || 'Ready to hand off the busywork?')}</h2><p style="color:var(--mut)">${esc(p.ctaText || "Tell us what's keeping you busy and we'll map what to delegate first.")}</p><a class="btn b1" href="/contact">Let's Talk Business</a></div>
 </article>
 </section>`;
 
@@ -270,9 +300,8 @@ await mkdir(join(OUT, 'blog'), { recursive: true });
 for (const f of await readdir(ROOT)) if (!f.startsWith('.') && !NOT_PUBLIC.has(f)) await cp(join(ROOT, f), join(OUT, f), { recursive: true });
 
 // Social networks and Google need full addresses on the home page too
-await writeFile(join(OUT, 'index.html'), home
-  .replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")og-image\.jpg"/g, `$1${SITE}/og-image.jpg"`)
-  .replace('</title>', `</title>\n<link rel="canonical" href="${SITE}/">\n<meta property="og:url" content="${SITE}/">`));
+await writeFile(join(OUT, 'index.html'), routePage(home, ''));
+for (const r of ROUTES) await writeFile(join(OUT, `${r}.html`), routePage(home, r));
 await writeFile(join(OUT, 'blog.html'), page(shell, css, list(posts)));
 for (const p of posts) await writeFile(join(OUT, 'blog', `${p.slug}.html`), page(shell, css, article(p, posts)));
 // Legal pages: the text lives in build/legal/*.html
@@ -288,7 +317,7 @@ const newest = mapped.map(modified).filter(Boolean).sort().at(-1);
 const entry = (loc, mod) => `  <url><loc>${esc(loc)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`;
 await writeFile(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[entry(`${SITE}/`), entry(`${SITE}/blog`, newest), entry(`${SITE}/terms`), entry(`${SITE}/privacy`), ...mapped.map(p => entry(postUrl(p), modified(p)))].join('\n')}
+${[entry(`${SITE}/`), ...ROUTES.map(r => entry(`${SITE}/${r}`)), entry(`${SITE}/blog`, newest), entry(`${SITE}/terms`), entry(`${SITE}/privacy`), ...mapped.map(p => entry(postUrl(p), modified(p)))].join('\n')}
 </urlset>
 `);
 await writeFile(join(OUT, 'robots.txt'), `${(await readFile(join(ROOT, 'robots.txt'), 'utf8')).trim()}\n\nSitemap: ${SITE}/sitemap.xml\n`);
