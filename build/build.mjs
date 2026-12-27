@@ -277,7 +277,9 @@ await writeFile(join(OUT, 'blog.html'), page(shell, css, list(posts)));
 for (const p of posts) await writeFile(join(OUT, 'blog', `${p.slug}.html`), page(shell, css, article(p, posts)));
 // Legal pages: the text lives in build/legal/*.html
 const terms = await readFile(join(ROOT, 'build/legal/terms.html'), 'utf8');
-await writeFile(join(OUT, 'terms.html'), page({ ...shell, header: shell.header.replace(' aria-current="page"', '') }, css + '\n.legal h2{font-size:var(--fs-h3l);margin-top:1.6em}.legal .legal-date{color:var(--mut);font-size:var(--fs-sm)}', { title: `Terms and Conditions | ${BRAND}`, desc: 'The terms for IRFSHA Outsourcing managed virtual assistant and business support plans: plans, fees, cancellation, replacements, confidentiality and more.', url: `${SITE}/terms`, body: `<section class="paper band" id="blogPost"><div class="bart prose legal"><h1>Terms and Conditions</h1>\n${terms}</div></section>` }));
+await writeFile(join(OUT, 'terms.html'), page({ ...shell, header: shell.header.replace(' aria-current="page"', '') }, css + '\n.legal h2{font-size:20px;font-weight:600;margin-top:1.6em}.legal .legal-date{color:var(--mut);font-size:var(--fs-sm)}', { title: `Terms and Conditions | ${BRAND}`, desc: 'The terms for IRFSHA Outsourcing managed virtual assistant and business support plans: plans, fees, cancellation, replacements, confidentiality and more.', url: `${SITE}/terms`, body: `<section class="paper band" id="blogPost"><div class="bart prose legal"><h1>Terms and Conditions</h1>\n${terms}</div></section>` }));
+const privacy = await readFile(join(ROOT, 'build/legal/privacy.html'), 'utf8');
+await writeFile(join(OUT, 'privacy.html'), page({ ...shell, header: shell.header.replace(' aria-current="page"', '') }, css + '\n.legal h2{font-size:20px;font-weight:600;margin-top:1.6em}.legal .legal-date{color:var(--mut);font-size:var(--fs-sm)}', { title: `Privacy Policy | ${BRAND}`, desc: 'How IRFSHA Outsourcing collects, uses and protects personal information from website visitors, enquiries and clients, and the privacy rights you have.', url: `${SITE}/privacy`, body: `<section class="paper band" id="blogPost"><div class="bart prose legal"><h1>Privacy Policy</h1>\n${privacy}</div></section>` }));
 await writeFile(join(OUT, '404.html'), page(shell, css, { title: `Page not found | ${BRAND}`, desc: 'This page may have moved or been unpublished.', noindex: true, body: `<section class="paper band" id="blogPost"><div class="bart"><h1>Page not found</h1><p class="lede">It may have moved or been unpublished.</p><a class="btn b1" href="/blog">See all articles</a></div></section>` }));
 
 // Hidden articles, and ones first published elsewhere, stay out of the sitemap
@@ -286,7 +288,7 @@ const newest = mapped.map(modified).filter(Boolean).sort().at(-1);
 const entry = (loc, mod) => `  <url><loc>${esc(loc)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`;
 await writeFile(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[entry(`${SITE}/`), entry(`${SITE}/blog`, newest), entry(`${SITE}/terms`), ...mapped.map(p => entry(postUrl(p), modified(p)))].join('\n')}
+${[entry(`${SITE}/`), entry(`${SITE}/blog`, newest), entry(`${SITE}/terms`), entry(`${SITE}/privacy`), ...mapped.map(p => entry(postUrl(p), modified(p)))].join('\n')}
 </urlset>
 `);
 await writeFile(join(OUT, 'robots.txt'), `${(await readFile(join(ROOT, 'robots.txt'), 'utf8')).trim()}\n\nSitemap: ${SITE}/sitemap.xml\n`);

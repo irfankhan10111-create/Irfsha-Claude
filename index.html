@@ -617,6 +617,7 @@ input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var
       <label for="fMsg">Tasks you'd hand off first<textarea id="fMsg" name="message" rows="4" placeholder="For example: inbox triage, weekly invoicing, after-hours customer chat"></textarea></label>
       <button class="btn b1" type="submit" style="justify-self:start">Send request</button>
       <div class="status" id="fStatus" role="status" hidden></div>
+      <p class="note fpriv">We use your details only to reply to your request. See our <a href="/privacy">Privacy Policy</a>.</p>
     </form>
   </div>
 </section>
@@ -624,6 +625,7 @@ input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var
 </main>
 
 <style>
+form .fpriv{margin:0;font-size:13px;color:#4d5d73}form .fpriv a{color:inherit}
 footer{background:#04122a;color:#c9d8ec;position:relative;z-index:1}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
 @media(max-width:800px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}@media(max-width:480px){footer .logo img{height:60px}footer .tagl{font-size:12px}}
@@ -640,7 +642,7 @@ footer ul a{text-decoration:none;display:inline-block;padding:6px 0}footer ul a:
       <div><h3>Company</h3><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#industries">Industries</a></li><li><a href="#pricing">Pricing</a></li><li><a href="/blog">Blog</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="#contact">Let's Talk Business</a></li><li><span>hello@irfsha.com</span></li><li><span>+1 (555) 014-2290</span></li></ul></div>
     </div>
-    <div class="fbot"><span>© <span id="yr"></span> IRFSHA Outsourcing</span><span>Privacy · <a href="/terms">Terms</a> · Refund policy</span></div>
+    <div class="fbot"><span>© <span id="yr"></span> IRFSHA Outsourcing</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/terms#refunds">Refund policy</a></span></div>
   </div>
 </footer>
 
