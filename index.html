@@ -930,7 +930,7 @@ frame();
    it settles on the nearest page in the direction you were going. Inside sections taller than the screen it scrolls
    freely and only settles near their top or bottom. Phones and tablets use strict native snapping (CSS). */
 (()=>{const mq=matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-const HDR=95;let anim=0,restY=scrollY,idleT=0,busy=false;
+const HDR=95;let anim=0,restY=scrollY,idleT=0,busy=false,glideEnd=0;
 const maxY=()=>document.documentElement.scrollHeight-innerHeight;
 const off=()=>!mq.matches||document.querySelector('#svcDlg[open]')||document.querySelector('#links.open')||document.documentElement.style.overflow==='hidden';
 const layout=()=>{const vh=innerHeight-HDR,M=maxY(),stops=[0],free=[];
@@ -938,9 +938,9 @@ const layout=()=>{const vh=innerHeight-HDR,M=maxY(),stops=[0],free=[];
     stops.push(top);if(h>vh+40){const end=top+h-vh;stops.push(end);free.push([top+vh*.25,end-vh*.25])}});
   stops.push(M);return {vh,free,stops:[...new Set(stops.map(v=>Math.max(0,Math.min(Math.round(v),M))))].sort((a,b)=>a-b)}};
 const stopAnim=()=>{if(anim){cancelAnimationFrame(anim);anim=0;busy=false}};
-const glide=t=>{const y0=scrollY,d=t-y0;if(Math.abs(d)<2)return;busy=true;const D=Math.min(520,260+Math.abs(d)*.25),t0=performance.now();
-  const f=n=>{const q=Math.min(1,(n-t0)/D),e=1-Math.pow(1-q,3);scrollTo(0,y0+d*e);if(q<1)anim=requestAnimationFrame(f);else{anim=0;busy=false;restY=Math.round(t)}};anim=requestAnimationFrame(f)};
-const settle=()=>{if(busy)return;const y=scrollY,dir=Math.sign(y-restY);restY=y;if(off()||!dir)return;
+const glide=t=>{const y0=scrollY,d=t-y0;if(Math.abs(d)<2)return;busy=true;const D=Math.min(480,240+Math.abs(d)*.2),t0=performance.now();
+  const f=n=>{const q=Math.min(1,(n-t0)/D),e=1-Math.pow(1-q,3);scrollTo(0,y0+d*e);if(q<1)anim=requestAnimationFrame(f);else{anim=0;busy=false;restY=Math.round(t);glideEnd=performance.now()}};anim=requestAnimationFrame(f)};
+const settle=()=>{if(busy)return;const y=scrollY,dir=Math.sign(y-restY);restY=y;if(off()||!dir)return;if(onHome()&&layout().stops.includes(Math.round(y)))return;
   const L=layout();if(L.free.some(([a,b])=>y>a&&y<b))return;
   const ahead=dir>0?L.stops.find(v=>v>y+2):[...L.stops].reverse().find(v=>v<y-2),behind=dir>0?[...L.stops].reverse().find(v=>v<=y+2):L.stops.find(v=>v>=y-2);
   if(ahead===undefined){if(behind!==undefined)glide(behind);return}if(behind===undefined){glide(ahead);return}
@@ -949,7 +949,20 @@ const settle=()=>{if(busy)return;const y=scrollY,dir=Math.sign(y-restY);restY=y;
 addEventListener('scroll',()=>{if(busy)return;clearTimeout(idleT);idleT=setTimeout(settle,150)},{passive:true});addEventListener('hashchange',()=>setTimeout(()=>{restY=scrollY},80));addEventListener('resize',()=>{restY=scrollY});
 if('onscrollend' in window)addEventListener('scrollend',()=>{if(!busy){clearTimeout(idleT);idleT=setTimeout(settle,120)}});
 /* a new wheel, key or pointer press cancels a glide that is still running */
-['wheel','keydown','pointerdown','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(anim&&ev!=='keydown'||anim&&/Page|Arrow| |Home|End/.test(e.key)){stopAnim()}},{passive:true}));
+/* Home page: every scroll stops on the next page (never skips one), with a quick glide instead of a slow one.
+   A new step can start as soon as the glide ends if the wheel or trackpad is pushed again. */
+const onHome=()=>{const h=document.querySelector('.page[data-route="home"]');return h&&!h.hidden};
+let lastW=0,lastMag=0,primed=true;
+const step=dir=>{const L=layout(),y=Math.round(scrollY);const t=dir>0?L.stops.find(v=>v>y+4):[...L.stops].reverse().find(v=>v<y-4);if(t===undefined)return false;stopAnim();restY=t;glide(t);return true};
+addEventListener('wheel',e=>{if(off()||e.ctrlKey||!onHome())return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(e.target.closest&&e.target.closest('dialog,textarea,select'))return;
+  e.preventDefault();const now=performance.now(),mag=Math.abs(e.deltaY),quiet=now-lastW;
+  /* ready for a new step after a short pause, or when a fresh push is stronger than the fading trackpad momentum */
+  if(quiet>230||mag>lastMag*1.6+4||(!busy&&now-glideEnd>450&&mag>=20))primed=true; /* holding the wheel down keeps going, one page at a time */lastW=now;lastMag=mag;
+  if(busy||!primed||mag<2)return;primed=false;step(Math.sign(e.deltaY))},{passive:false});
+addEventListener('keydown',e=>{if(off()||!onHome())return;const tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(tg.tagName)))return;
+  const k=e.key;let d=0;if(k==='PageDown'||k==='ArrowDown'||(k===' '&&!e.shiftKey))d=1;else if(k==='PageUp'||k==='ArrowUp'||(k===' '&&e.shiftKey))d=-1;
+  if(d){e.preventDefault();if(!busy)step(d)}});
+['wheel','keydown','pointerdown','touchstart'].forEach(ev=>addEventListener(ev,e=>{if((ev==='wheel'||ev==='keydown')&&onHome())return;if(anim&&ev!=='keydown'||anim&&/Page|Arrow| |Home|End/.test(e.key)){stopAnim()}},{passive:true}));
 })();
 </script>
 <script>
