@@ -670,8 +670,9 @@ const VB='<button type="button" class="vmute" aria-pressed="false" aria-label="T
 $('#homeServices').innerHTML=svcs.map((s,i)=>{const c=`<button type="button" class="card tilt svcbtn" data-i="${i}" aria-haspopup="dialog">${art(s)}<h3>${s.t}</h3><span class="more">View details</span></button>`;return s.vid?`<div class="vwrap">${c}${VB}</div>`:c}).join('');
 const dlg=$('#svcDlg');
 const openSvc=i=>{const s=svcs[i];const da=art(s,'art dart');$('#svcDlgBody').innerHTML=`${s.vid?da.replace(/<\/div>$/,VB+'</div>'):da}<div class="dtext"><h3 id="svcDlgT">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn b1" href="#contact">Let's Talk Business</a><a class="btn b3" href="#services">All services</a></div></div>`;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+document.documentElement.style.overflow='hidden';
 const dv=$('#svcDlgBody video');if(dv){document.querySelectorAll('video.cardvid').forEach(o=>{if(o!==dv)o.pause()});dv.muted=true;dv.defaultMuted=true;dv.src=dv.dataset.src;dv.preload='auto';if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const pp=dv.play();if(pp&&pp.catch)pp.catch(()=>{})}}};
-dlg.addEventListener('close',()=>{const dv=$('#svcDlgBody video');if(dv){dv.pause();dv.muted=true}});
+dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';const dv=$('#svcDlgBody video');if(dv){dv.pause();dv.muted=true}});
 $('#homeServices').addEventListener('click',e=>{const b=e.target.closest('.svcbtn');if(b)openSvc(+b.dataset.i)});
 const closeDlg=()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}};
 $('#svcDlgX').addEventListener('click',closeDlg);
@@ -818,38 +819,31 @@ frame();
 </script>
 
 <script>
-/* Medium scroll snapping (desktop with mouse or trackpad, 1024px+): when scrolling stops, the page settles on the nearest
-   section top (or the end of a long section); a fast flick never skips a whole section. Inside long sections it stays free. */
+/* Strict scrolling (desktop with mouse or trackpad, 1024px+): each scroll moves exactly one step to the next section.
+   Sections taller than the screen get in-between stops so no content is skipped. Phones and tablets keep normal scrolling. */
 (()=>{const mq=matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-const HDR=95;let busy=false,startY=scrollY,t=0,lastRun=0;
-const secs=()=>[...document.querySelectorAll('.page:not([hidden])>section')].map(s=>{const r=s.getBoundingClientRect();return{top:Math.round(r.top+scrollY-HDR),h:Math.round(r.height)}});
-const go=y=>{y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));if(Math.abs(y-scrollY)<3){startY=scrollY;return}busy=true;scrollTo({top:y,behavior:'smooth'});
-  const done=()=>{removeEventListener('scrollend',done);setTimeout(()=>{busy=false;startY=scrollY},350)};if('onscrollend' in window)addEventListener('scrollend',done);setTimeout(()=>{if(busy)done()},900)};
-const settle=()=>{if(!mq.matches||busy||document.querySelector('#svcDlg[open]'))return;const L=secs();if(!L.length)return;const y=scrollY,vh=innerHeight-HDR,maxY=document.documentElement.scrollHeight-innerHeight;
-  if(y>=maxY-2){startY=y;return} /* at the very bottom (footer) */
-  const dir=Math.sign(y-startY);
-  /* never skip a section start: stop at the first section boundary this gesture passed */
-  const clampY=v=>Math.max(0,Math.min(v,maxY));
-  const ptsAll=[...new Set([...L.flatMap(s=>s.h>vh+40?[s.top,s.top+s.h-vh]:[s.top]),maxY].map(clampY))].sort((a,b)=>a-b);
-  const tops=[...new Set(L.map(s=>clampY(s.top)))].sort((a,b)=>a-b);
-  if(dir>0){const c=tops.find(v=>v>startY+2&&v<y-2);if(c!==undefined){go(c);return}}
-  if(dir<0){const c=[...tops].reverse().find(v=>v<startY-2&&v>y+2);if(c!==undefined){const back=ptsAll.filter(v=>v<c-2).pop();go(back!==undefined?back:0);return}}
-  /* free reading inside a long section */
-  const cur=L.filter(s=>s.top<=y+1).pop()||L[0];
-  if(cur.h>vh+40&&y>cur.top+60&&y<cur.top+cur.h-vh-60){startY=y;return}
-  /* otherwise settle on a section top or a long section's end, following the scroll direction */
-  const pts=[...new Set([...L.flatMap(s=>s.h>vh+40?[s.top,s.top+s.h-vh]:[s.top]),maxY].map(v=>Math.max(0,Math.min(v,maxY))))].sort((a,b)=>a-b);
-  const prev=pts.filter(v=>v<=y).pop(),next=pts.find(v=>v>=y);
-  const near=(a,c)=>a===undefined?c:c===undefined?a:(y-a<=c-y?a:c);
-  let target;
-  if(Math.abs(y-startY)<vh*0.08)target=near(prev,next);
-  else if(dir>0)target=(prev!==undefined&&prev>startY+2)?near(prev,next):(next!==undefined?next:prev);
-  else target=(next!==undefined&&next<startY-2)?near(prev,next):(prev!==undefined?prev:next);
-  if(target===undefined){startY=y;return}
-  go(target)};
-addEventListener('scroll',()=>{if(busy)return;clearTimeout(t);t=setTimeout(settle,160)},{passive:true});
-addEventListener('wheel',e=>{if(busy&&mq.matches)e.preventDefault()},{passive:false});
-addEventListener('hashchange',()=>{startY=0});
+const HDR=95;let lock=false,quietT=0,acc=0,accT=0;
+const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+const stops=()=>{const vh=innerHeight-HDR,M=maxY(),out=[0];
+  document.querySelectorAll('.page:not([hidden])>section').forEach(s=>{const r=s.getBoundingClientRect(),top=Math.round(r.top+scrollY-HDR),h=Math.round(r.height);
+    out.push(top);if(h>vh+40){const step=Math.round(vh*0.85);for(let y=top+step;y<top+h-vh;y+=step)out.push(y);out.push(top+h-vh)}});
+  out.push(M);return [...new Set(out.map(v=>Math.max(0,Math.min(Math.round(v),M))))].sort((a,b)=>a-b)};
+const off=()=>!mq.matches||document.querySelector('#svcDlg[open]')||document.querySelector('#links.open');
+const go=dir=>{const P=stops(),y=scrollY;let t=dir>0?P.find(v=>v>y+4):[...P].reverse().find(v=>v<y-4);if(t===undefined)return;
+  lock=true;scrollTo({top:t,behavior:'smooth'});
+  const end=()=>{removeEventListener('scrollend',end);clearTimeout(fb);setTimeout(()=>{lock=false},120)};
+  const fb=setTimeout(end,1100);if('onscrollend' in window)addEventListener('scrollend',end)};
+addEventListener('wheel',e=>{if(off()||e.ctrlKey)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(e.target.closest&&e.target.closest('dialog,textarea,select'))return;
+  e.preventDefault();
+  clearTimeout(quietT);quietT=setTimeout(()=>{acc=0},260); /* a gesture ends after 260ms of no wheel events */
+  if(lock){return}
+  if(Math.abs(acc)>=40)return; /* this gesture already moved one step */
+  acc+=e.deltaY;
+  if(Math.abs(acc)>=40){go(Math.sign(acc));acc=Math.sign(acc)*999}},{passive:false});
+addEventListener('keydown',e=>{if(off())return;const tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(tg.tagName)))return;
+  const k=e.key;let d=0;if(k==='PageDown'||k==='ArrowDown'||(k===' '&&!e.shiftKey))d=1;else if(k==='PageUp'||k==='ArrowUp'||(k===' '&&e.shiftKey))d=-1;
+  else if(k==='Home'){e.preventDefault();scrollTo({top:0,behavior:'smooth'});return}else if(k==='End'){e.preventDefault();scrollTo({top:maxY(),behavior:'smooth'});return}
+  if(d){e.preventDefault();if(!lock)go(d)}});
 })();
 </script>
 </body>
