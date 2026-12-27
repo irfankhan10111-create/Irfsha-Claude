@@ -126,7 +126,7 @@ function shellFrom(home) {
     .replace(/href="#blog"/g, 'href="/blog"').replace(/href="#/g, 'href="/#')
     .replace(/\b(src|poster|href)="(?!\/|#|[a-z][a-z0-9+.-]*:)/gi, '$1="/');
   const base = take(/<style>([\s\S]*?)<\/style>\s*<\/head>/, 'the base styles')[1];
-  const head = take(/<body>\s*<style>([\s\S]*?)<\/style>\s*<canvas id="stage"[^>]*><\/canvas>\s*(<header>[\s\S]*?<\/header>)/, 'the header');
+  const head = take(/<body>\s*(?:<a class="skip"[^>]*>[^<]*<\/a>\s*)?<style>([\s\S]*?)<\/style>\s*<canvas id="stage"[^>]*><\/canvas>\s*(<header>[\s\S]*?<\/header>)/, 'the header');
   const foot = take(/<style>((?:(?!<\/style>)[\s\S])*)<\/style>\s*(<footer class="band">[\s\S]*?<\/footer>)/, 'the footer');
   const fonts = take(/<link rel="preconnect"[\s\S]*?rel="stylesheet">/, 'the fonts')[0];
   return { css: base + head[1].replace(/#stage\{[^}]*\}/, '') + foot[1], header: abs(head[2]).replace('href="/blog"', 'href="/blog" aria-current="page"'), footer: abs(foot[2]), fonts };
