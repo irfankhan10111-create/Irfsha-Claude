@@ -57,6 +57,16 @@ p{margin:0}a{color:inherit}
 
 <style>
 #stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:radial-gradient(1200px 800px at 75% 35%,#0d3f70 0%,#082848 45%,#061a33 100%)}
+/* motion polish */
+#sprog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--coral),#ff8a7a);pointer-events:none}
+.page.enter{animation:pgIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.btn:active{transform:translateY(0) scale(.96);transition-duration:.08s}
+.b1{box-shadow:0 6px 18px -8px rgba(230,57,70,.7)}.b1:hover{box-shadow:0 10px 26px -8px rgba(230,57,70,.85);background:#ec4a56}
+.btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.btn{position:relative;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.page.enter{animation:none}#sprog{display:none}.btn .rip{display:none}.btn:active{transform:none}}
 header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
 .nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:20px;letter-spacing:.01em}
@@ -70,7 +80,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,26,51,.7
 @media(max-width:940px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#061a33;padding:8px max(5vw,16px) 18px;border-bottom:1px solid rgba(255,255,255,.1)}.links.open{display:flex}.links a{padding:14px 12px}}
 </style>
 <canvas id="stage" aria-hidden="true"></canvas>
-<header>
+<header><div id="sprog" aria-hidden="true"></div>
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#home" aria-label="IRFSHA Outsourcing home"><video class="logov logov-h" data-src="logo-anim.mp4" poster="logo-anim-poster.jpg" width="604" height="216" muted loop playsinline preload="none" disablepictureinpicture aria-label="IRFSHA Outsourcing"></video><span class="tagl">YOUR VIRTUAL PARTNER</span></a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
@@ -229,7 +239,7 @@ section.stack .lede{color:#b9cbe3}
     <div class="side">
     <div class="fig"><svg id="dial" viewBox="-22 -22 364 364" role="img" aria-label="24-hour dial showing your business hours and your IRFSHA assistant online during the same hours"></svg></div>
     <div class="promises">
-      <div><b>48 hours</b><span>to meet your shortlist</span></div>
+      <div><b class="cup" data-to="48" data-suf=" hours">48 hours</b><span>to meet your shortlist</span></div>
       <div><b>ET · CT · MT · PT</b><span>aligned to your time zone</span></div>
       <div><b>Month to month</b><span>no long-term contract</span></div>
       <div><b>Free swap</b><span>if the fit isn't right</span></div>
@@ -805,10 +815,10 @@ st.textContent='Thanks, '+n+'. Your request is ready. This preview is not connec
 /* The blog is built as real pages (/blog, /blog/<slug>) by build/build.mjs. Old #blog and #post- links are sent there. */
 const toBlog=()=>{const m=location.hash.match(/^#(?:blog|post-([a-z0-9-]+))$/i);if(!m)return false;location.replace('/blog'+(m[1]?'/'+m[1]:''));return true};
 const routes=['home','services','industries','how-it-works','pricing','about','contact'],pages=[...document.querySelectorAll('.page')];
-const links=$('#links'),mb=$('#menuBtn');let cur='home';
+const links=$('#links'),mb=$('#menuBtn');let cur='home',shown=0;
 mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 const TITLES={home:'IRFSHA | Managed Virtual Assistants & Business Support',services:'Managed Virtual Assistant Services | IRFSHA Outsourcing',industries:'Industries We Support | IRFSHA Outsourcing','how-it-works':'How It Works | IRFSHA Outsourcing',pricing:'Managed Virtual Assistant Pricing from $800/month | IRFSHA Outsourcing',about:'About IRFSHA Outsourcing',contact:"Contact IRFSHA Outsourcing | Let's Talk Business"};
-const show=()=>{if(toBlog())return;let r=location.hash.slice(1);if(!routes.includes(r))r='home';cur=r;document.title=TITLES[r];pages.forEach(p=>p.hidden=p.dataset.route!==r);
+const show=()=>{if(toBlog())return;let r=location.hash.slice(1);if(!routes.includes(r))r='home';cur=r;document.title=TITLES[r];pages.forEach(p=>{const was=p.hidden;p.hidden=p.dataset.route!==r;if(!p.hidden&&was&&shown){p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter')}});shown=1;
 links.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 links.classList.remove('open');mb.setAttribute('aria-expanded','false');window.scrollTo(0,0);onScroll()};
 
@@ -821,6 +831,13 @@ if(!RM)for(const c of pg.querySelectorAll('.step')){const r=c.getBoundingClientR
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
 if(!RM&&matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.tilt');document.querySelectorAll('.tilt.on').forEach(x=>{if(x!==c){x.classList.remove('on');x.style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('on');c.style.transform=`perspective(800px) rotateY(${px*10}deg) rotateX(${-py*10}deg) translateY(-4px)`});
 addEventListener('hashchange',show);show();
+/* ---------- motion polish ---------- */
+{const bar=$('#sprog'),RMm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pq=false;const prog=()=>{pq=false;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0).toFixed(4)+')'};
+addEventListener('scroll',()=>{if(!pq){pq=true;requestAnimationFrame(prog)}},{passive:true});addEventListener('resize',prog);addEventListener('hashchange',()=>setTimeout(prog,60));prog();
+document.addEventListener('animationend',e=>{if(e.animationName==='pgIn')e.target.classList.remove('enter')});
+if(!RMm){document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)});
+if('IntersectionObserver' in window){const cu=[...document.querySelectorAll('.cup')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now(),D=1200;el.setAttribute('aria-label',to+suf);const f=t=>{const q=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-q,3)));el.textContent=v+suf;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});cu.forEach(c=>{c.style.minWidth=c.offsetWidth?c.offsetWidth+'px':'';c.textContent='0'+(c.dataset.suf||'');io.observe(c)})}}}
 
 /* ---------- WebGL particle stage ---------- */
 let R=null;const cv=$('#stage');
